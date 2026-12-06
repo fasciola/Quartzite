@@ -4,11 +4,11 @@
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Oswald', 'Impact', 'Arial Black', sans-serif;
-  --color-navy: #343C45;
-  --color-cream: #F1F2F3;
-  --color-beige: #F3A487;
-  --color-dark: #292F36;
-  --color-steel: #A7AFB7;
+  --color-navy: #333A43;
+  --color-cream: #EEF0F3;
+  --color-beige: #FEA183;
+  --color-dark: #1B1F25;
+  --color-steel: #FFC2AD;
 }
 
 /* Sophisticated Dark Theme Custom Classes */
@@ -56,4 +56,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+}
+
+.hero-stripe {
+  clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%);
 }
