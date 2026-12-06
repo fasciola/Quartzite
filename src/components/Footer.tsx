@@ -60,15 +60,15 @@ export default function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#030D26] text-white border-t border-white/10 font-sans relative">
+    <footer className="bg-[#303840] text-white border-t border-white/10 font-sans relative">
       {/* Upper Footer Area */}
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
         
         {/* Column 1: Brand Info */}
         <div className="md:col-span-5 space-y-6">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-[#00E5FF]/10 rounded">
-              <Compass className="w-5 h-5 text-[#00E5FF]" />
+            <div className="p-2 bg-[#F3A487]/10 rounded">
+              <Compass className="w-5 h-5 text-[#F3A487]" />
             </div>
             <span className="font-display font-bold tracking-wider text-lg">QUARTZITE TS</span>
           </div>
@@ -79,14 +79,14 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         {/* Column 2: Quick Links */}
         <div className="md:col-span-3 space-y-4">
-          <h4 className="font-display font-semibold text-[#00E5FF] tracking-wider text-xs uppercase">
+          <h4 className="font-display font-semibold text-[#F3A487] tracking-wider text-xs uppercase">
             QUICK LINKS
           </h4>
           <ul className="space-y-2 text-sm">
             <li>
               <button
                 onClick={() => handleQuickLink('#about')}
-                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#F3A487] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 About Us
               </button>
@@ -94,7 +94,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button
                 onClick={() => handleQuickLink('#categories')}
-                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#F3A487] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Products
               </button>
@@ -102,7 +102,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button
                 onClick={() => handleQuickLink('#brands')}
-                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#F3A487] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Brands
               </button>
@@ -110,7 +110,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button
                 onClick={() => handleQuickLink('#contact')}
-                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#F3A487] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Contact
               </button>
@@ -120,14 +120,14 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         {/* Column 3: Legal */}
         <div className="md:col-span-4 space-y-4">
-          <h4 className="font-display font-semibold text-[#00E5FF] tracking-wider text-xs uppercase">
+          <h4 className="font-display font-semibold text-[#F3A487] tracking-wider text-xs uppercase">
             LEGAL
           </h4>
           <ul className="space-y-2 text-sm">
             <li>
               <button 
                 onClick={() => setActiveModal('terms')} 
-                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#F3A487] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Terms & Conditions
               </button>
@@ -135,7 +135,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button 
                 onClick={() => setActiveModal('privacy')} 
-                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#F3A487] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Privacy Policy
               </button>
@@ -143,7 +143,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button 
                 onClick={() => setActiveModal('shipping')} 
-                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#F3A487] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Shipping Policy
               </button>
@@ -165,7 +165,7 @@ export default function Footer({ onNavigate }: FooterProps) {
       {/* Modern High-End Dark Modal Overlay for Legal Info inside iFrame */}
       {activeModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md animate-fade-in px-4">
-          <div className="bg-[#06205A] border border-white/15 max-w-lg w-full rounded-2xl p-6 md:p-8 relative shadow-2xl space-y-6">
+          <div className="bg-[#343C45] border border-white/15 max-w-lg w-full rounded-2xl p-6 md:p-8 relative shadow-2xl space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h3 className="font-display font-semibold text-lg text-white uppercase tracking-wide">
                 {getModalTitle()}
@@ -183,7 +183,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <div className="pt-4 border-t border-white/10 text-right">
               <button 
                 onClick={() => setActiveModal(null)}
-                className="bg-[#00E5FF] hover:bg-[#00C4DB] text-[#06205A] text-xs font-display font-medium py-2.5 px-6 rounded uppercase cursor-pointer transition-colors"
+                className="bg-[#F3A487] hover:bg-[#E78F72] text-[#343C45] text-xs font-display font-medium py-2.5 px-6 rounded uppercase cursor-pointer transition-colors"
               >
                 CLOSE WINDOW
               </button>

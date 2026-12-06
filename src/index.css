@@ -4,11 +4,11 @@
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Oswald', 'Impact', 'Arial Black', sans-serif;
-  --color-navy: #06205A;
-  --color-cream: #F2F8FD;
-  --color-beige: #00E5FF;
-  --color-dark: #020918;
-  --color-steel: #5BB4FF;
+  --color-navy: #343C45;
+  --color-cream: #F1F2F3;
+  --color-beige: #F3A487;
+  --color-dark: #292F36;
+  --color-steel: #A7AFB7;
 }
 
 /* Sophisticated Dark Theme Custom Classes */

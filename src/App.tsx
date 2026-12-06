@@ -67,7 +67,7 @@ export default function App() {
   const activeCategoryId = getActiveCategoryId();
 
   return (
-    <div className="min-h-screen bg-[#020918] text-white flex flex-col justify-between selection:bg-[#00E5FF]/30 selection:text-white">
+    <div className="min-h-screen bg-[#292F36] text-white flex flex-col justify-between selection:bg-[#F3A487]/30 selection:text-white">
       
       {/* Absolute top custom nav bar */}
       <Navbar currentPath={currentPath} onNavigate={navigate} />
