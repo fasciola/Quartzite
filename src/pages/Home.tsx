@@ -1,23 +1,8 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
-import Balatro from '../components/Balatro';
-import {
-  Shield,
-  Globe,
-  Zap,
-  MapPin,
-  CheckCircle,
-  HardHat,
-  Award,
-  BookOpen,
-  Check,
-  Gem,
-  Layers,
-  Compass,
-  Drill
-} from 'lucide-react';
-import BannerCarousel from '../components/BannerCarousel';
-import { CATEGORIES, FEATURE_CARDS, TRUSTED_BRANDS } from '../data';
+import { useEffect, useMemo, useState } from 'react';
+import type { Key, ReactNode } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, ChevronLeft, ChevronRight, Check, Pause, Play } from 'lucide-react';
+import { CATEGORIES, FEATURE_CARDS, PRODUCTS, TRUSTED_BRANDS } from '../data';
 
 interface HomeProps {
   onNavigate: (path: string) => void;
@@ -25,285 +10,396 @@ interface HomeProps {
   onRequestQuote?: (categoryId: string) => void;
 }
 
+const PHOTOS = {
+  workwear: '/images/homepage/01-hero-workwear.webp',
+  safety: '/images/homepage/02-safety-equipment.webp',
+  geology: '/images/homepage/03-geology-exploration.webp',
+  field: '/images/homepage/04-field-equipment.webp',
+};
+
+const HERO_SLIDES = [
+  {
+    image: PHOTOS.workwear,
+    alt: 'Navy coveralls, shirt, hi-vis hoodie and vest on a rail in a concrete showroom',
+    kicker: 'Quartzite Trading Services',
+    title: 'Equipped for Every Challenge',
+    description: 'Professional equipment for mining, exploration and industrial operations.',
+    categoryId: 'workwear-hi-vis',
+  },
+  {
+    image: PHOTOS.safety,
+    alt: 'Safety boots, hard hats, safety glasses and gloves on concrete steps',
+    kicker: 'Safety Equipment',
+    title: 'Protection that works as hard as you do',
+    description: 'Safety footwear, head protection, eyewear and gloves for demanding sites.',
+    categoryId: 'safety-footwear',
+  },
+  {
+    image: PHOTOS.geology,
+    alt: 'Rock pick, geological compass, hand lens and mineral specimens',
+    kicker: 'Geology & Exploration',
+    title: 'Precision tools for the field',
+    description: 'Rock picks, compasses and inspection tools for geologists and exploration teams.',
+    categoryId: 'geology-field-tools',
+  },
+  {
+    image: PHOTOS.field,
+    alt: 'Field backpacks, handheld GPS, compass and notebook on concrete steps',
+    kicker: 'Field Equipment',
+    title: 'Explore with confidence',
+    description: 'Navigation, survey and outdoor gear built for remote operations.',
+    categoryId: 'navigation-survey',
+  },
+];
+
+const COLLECTIONS = [
+  { label: 'Safety Equipment', image: PHOTOS.safety, categoryId: 'safety-footwear', alt: 'Safety boots, hard hats and gloves' },
+  { label: 'Geology & Exploration', image: PHOTOS.geology, categoryId: 'geology-field-tools', alt: 'Rock pick, compass and mineral specimens' },
+  { label: 'Field Equipment', image: PHOTOS.field, categoryId: 'navigation-survey', alt: 'Field backpacks, GPS and compass' },
+];
+
+const MORE_CATEGORY_IDS = ['head-protection', 'magnification-inspection', 'bags-outdoor-gear', 'gloves'];
+
+function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string; key?: Key }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+const pillPrimary =
+  'inline-flex items-center justify-center gap-2 bg-[#FEA183] hover:bg-[#F58B6A] text-[#333A43] font-display font-bold text-sm tracking-wider uppercase px-8 min-h-[48px] rounded-full transition-colors cursor-pointer border-none';
+const pillGhost =
+  'inline-flex items-center justify-center gap-2 border border-white/35 hover:border-[#FEA183] hover:text-[#FEA183] text-white font-display font-bold text-sm tracking-wider uppercase px-8 min-h-[48px] rounded-full transition-colors cursor-pointer bg-transparent';
+const roundBtn =
+  'w-10 h-10 rounded-full border border-white/25 hover:border-[#FEA183] text-white flex items-center justify-center bg-transparent cursor-pointer';
+
 export default function Home({ onNavigate, onRequestQuote }: HomeProps) {
-  const [activeTab, setActiveTab] = useState<'about' | 'mission' | 'vision'>('about');
+  const reduceMotion = useReducedMotion();
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
 
-  const getFeatureIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Shield':
-        return <Shield className="w-8 h-8 text-[#FEA183]" />;
-      case 'Globe':
-        return <Globe className="w-8 h-8 text-[#FEA183]" />;
-      case 'Zap':
-        return <Zap className="w-8 h-8 text-[#FEA183]" />;
-      case 'MapPin':
-        return <MapPin className="w-8 h-8 text-[#FEA183]" />;
-      case 'CheckCircle':
-        return <CheckCircle className="w-8 h-8 text-[#FEA183]" />;
-      case 'HardHat':
-        return <HardHat className="w-8 h-8 text-[#FEA183]" />;
-      default:
-        return <Shield className="w-8 h-8 text-[#FEA183]" />;
-    }
-  };
+  const requestQuote = (categoryId: string) => (onRequestQuote ? onRequestQuote(categoryId) : onNavigate('#contact'));
 
-  const tabContent = {
-    about: 'Quartzite Trading Services is based in Port Sudan, Sudan, specializing in the sourcing and distribution of high-end geological and mining instrumentation for remote desert exploration and deep underground mining environments.',
-    mission: 'Our mission is to equip mining operators, geologists, and exploration professionals with certified, durable, and field-ready tools that perform reliably in extreme conditions.',
-    vision: 'Our vision is to become the trusted regional bridge between global mining equipment manufacturers and the fast-growing exploration sectors across the Middle East and Africa.'
-  };
+  // Rotate the hero every 7 s unless the visitor pauses it, hovers it or prefers reduced motion
+  useEffect(() => {
+    if (reduceMotion || paused || hovering) return;
+    const timer = window.setTimeout(() => setSlide((current) => (current + 1) % HERO_SLIDES.length), 7000);
+    return () => window.clearTimeout(timer);
+  }, [slide, paused, hovering, reduceMotion]);
 
-  const serviceCards = [
-    { title: 'Mining Expertise', description: 'Field-ready equipment for exploration, laboratories, PPE, and operational success.', icon: Gem },
-    { title: 'Geological Solutions', description: 'Precision supplies for sampling, mapping, resource evaluation, and assay workflows.', icon: Compass },
-    { title: 'Industrial Supply', description: 'Certified products sourced for harsh mining, drilling, and remote project conditions.', icon: Layers }
-  ];
+  // One real catalogue product per category, so the cards show actual product photographs
+  const featured = useMemo(
+    () =>
+      CATEGORIES.map((category) => PRODUCTS.find((product) => product.category === category.id && product.inStock !== false && product.imageUrl))
+        .filter((product): product is (typeof PRODUCTS)[number] => Boolean(product))
+        .slice(0, 8),
+    [],
+  );
+  const moreCategories = CATEGORIES.filter((category) => MORE_CATEGORY_IDS.includes(category.id));
+  const active = HERO_SLIDES[slide];
 
   return (
-    <div id="homepage-container" className="overflow-x-hidden bg-[#1B1F25]">
-      
-      {/* Advertising banners: every slide links into the existing quotation enquiry form */}
-      <BannerCarousel onRequestQuote={(categoryId) => (onRequestQuote ? onRequestQuote(categoryId) : onNavigate('#contact'))} />
-
-      {/* SECTION 1: HERO (split panel: dark text panel + rounded media panel) */}
-      <section id="hero" className="bg-[#EEF0F3] pt-6 sm:pt-10 pb-6 sm:pb-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[1.75rem] sm:rounded-[2.25rem] overflow-hidden shadow-2xl bg-[#333A43]">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="lg:col-span-5 relative z-10 p-7 sm:p-12 lg:p-14 flex flex-col justify-center space-y-6 text-left text-white"
-            >
-              <img src="/images/logo.png" alt="Quartzite Trading Services" className="h-16 sm:h-20 w-auto self-start" />
-              <div className="inline-flex items-center space-x-2 self-start bg-white/10 px-4 py-2 rounded-full text-[11px] font-semibold tracking-widest uppercase text-[#FEA183]">
-                <span className="w-2 h-2 rounded-full bg-[#FEA183] animate-pulse" />
-                <span>Port Sudan, Sudan • Serving MEA</span>
-              </div>
-              <h1 className="font-display font-bold text-4xl sm:text-5xl xl:text-6xl leading-[1.02] tracking-tight uppercase">
-                Equipped for
-                <span className="block text-[#FEA183]">Every Challenge</span>
-              </h1>
-              <p className="max-w-md text-sm sm:text-base text-white/80 leading-relaxed">
-                Geological tools, safety wear and field equipment, supplied from Port Sudan to mining and exploration teams.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <button
-                  onClick={() => onNavigate('#categories')}
-                  className="bg-[#FEA183] hover:bg-[#F58B6A] text-[#333A43] text-sm font-display font-bold py-3.5 px-8 rounded-full tracking-wider uppercase shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Explore Catalog
-                </button>
-                <button
-                  onClick={() => onNavigate('#contact')}
-                  className="border border-white/30 hover:border-[#FEA183] hover:text-[#FEA183] text-white text-sm font-display font-bold py-3.5 px-8 rounded-full tracking-wider uppercase transition-all duration-200 cursor-pointer"
-                >
-                  Request a Quotation
-                </button>
-              </div>
-              <div className="flex items-end gap-6 pt-4 border-t border-white/10">
-                <div className="flex items-end gap-2">
-                  <span className="font-display text-5xl font-bold text-[#FEA183] leading-none">10+</span>
-                  <span className="pb-1 text-xs uppercase tracking-widest text-white/70 leading-tight">Years of<br />experience</span>
-                </div>
-                <div className="flex items-end gap-2">
-                  <span className="font-display text-5xl font-bold text-[#FEA183] leading-none">4</span>
-                  <span className="pb-1 text-xs uppercase tracking-widest text-white/70 leading-tight">Core<br />categories</span>
-                </div>
-              </div>
-            </motion.div>
-
-            <div className="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] lg:min-h-[560px] bg-[#23282F]">
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-              >
-                <source src="/hero-equipped.mp4" type="video/mp4" />
-              </video>
-              <div className="absolute inset-0 bg-gradient-to-r from-[#333A43]/60 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute -left-10 top-0 h-full w-24 bg-[#FEA183] hero-stripe hidden lg:block pointer-events-none" />
-              <div className="absolute right-6 bottom-6 bg-white/95 text-[#333A43] rounded-2xl px-5 py-4 shadow-xl max-w-[220px]">
-                <div className="flex items-center gap-2 text-[#B84E2E] font-display font-bold text-xs tracking-wider uppercase">
-                  <Award className="w-4 h-4" />
-                  Certified supply
-                </div>
-                <p className="text-xs text-[#333A43]/70 mt-1 leading-snug">Field-tested equipment for mining and exploration teams.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 1b: SERVICE TILES */}
-      <section id="services" className="bg-[#EEF0F3] pb-12 sm:pb-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {serviceCards.map((card, index) => {
-            const Icon = card.icon;
-            const dark = index === 1;
-            return (
-              <div
-                key={card.title}
-                className={`rounded-3xl p-8 flex flex-col gap-5 shadow-lg transition-transform duration-300 hover:-translate-y-1 ${
-                  dark ? 'bg-[#333A43] text-white' : 'bg-white text-[#333A43]'
-                }`}
-              >
-                <span className={`w-14 h-14 rounded-full flex items-center justify-center ${dark ? 'bg-[#FEA183]' : 'bg-[#FEA183]/25'}`}>
-                  <Icon className={`w-7 h-7 ${dark ? 'text-[#333A43]' : 'text-[#B84E2E]'}`} />
-                </span>
-                <div>
-                  <h3 className="font-display font-bold text-xl uppercase mb-2">{card.title}</h3>
-                  <p className={`text-sm leading-relaxed ${dark ? 'text-white/70' : 'text-[#333A43]/70'}`}>{card.description}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* SECTION 2: ABOUT / TABS */}
+    <div id="homepage-container" className="overflow-x-hidden bg-white text-[#333A43] pt-[72px] sm:pt-[84px]">
+      {/* 1. SPLIT-SCREEN HERO */}
       <section
-        id="about"
-        className="py-24 lg:py-32 bg-white text-[#333A43] border-t border-black/5 relative"
+        id="hero"
+        aria-roledescription="carousel"
+        aria-label="Featured collections"
+        className="grid grid-cols-1 lg:grid-cols-[32%_68%] lg:min-h-[640px]"
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
       >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-5 relative">
-              <div className="aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl relative">
-                <img
-                  src="/images/ourstory.png"
-                  alt="Mining and geological operations"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#333A43]/35 via-transparent to-transparent pointer-events-none" />
-              </div>
-              <div className="absolute -bottom-6 -right-6 bg-[#333A43] text-white p-6 max-w-xs shadow-2xl border border-white/10 space-y-2 z-10 hidden sm:block">
-                <div className="flex items-center space-x-3 text-[#B84E2E]">
-                  <Award className="w-5 h-5 shrink-0" />
-                  <span className="font-display font-bold text-xs tracking-wider uppercase">Certified Supply</span>
-                </div>
-                <p className="text-white/70 text-xs leading-relaxed">
-                  Authentic, field-tested equipment sourced for mining and exploration teams across MEA.
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-8">
-              <div>
-                <div className="text-[#B84E2E] font-display font-bold text-sm tracking-widest uppercase mb-3">
-                  Welcome to ..
-                </div>
-                <h2 className="font-display font-black text-5xl sm:text-6xl leading-none tracking-tight uppercase text-[#333A43]">
-                  Quartzite Trading Services
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-3 bg-[#EEF0F3] overflow-hidden shadow-sm">
-                {[
-                  { id: 'about', label: 'About' },
-                  { id: 'mission', label: 'Mission' },
-                  { id: 'vision', label: 'Vision' }
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id as 'about' | 'mission' | 'vision')}
-                    className={`relative py-5 px-3 font-display font-bold text-lg uppercase transition-all cursor-pointer ${
-                      activeTab === tab.id ? 'bg-[#FEA183] text-[#333A43]' : 'text-[#333A43] hover:bg-[#333A43]/5'
-                    }`}
-                  >
-                    <span className="relative z-10">{tab.label}</span>
-                    {activeTab === tab.id && <span className="absolute inset-y-0 -right-6 w-12 bg-[#FEA183] skew-x-[-14deg] hidden md:block" />}
-                  </button>
-                ))}
-              </div>
-
-              <p className="text-[#333A43]/75 text-lg leading-relaxed max-w-3xl">
-                {tabContent[activeTab]}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                {['Global OEM sourcing', 'Laboratory & PPE supply', 'Mining field readiness', 'Regional logistics support'].map((item) => (
-                  <div key={item} className="flex items-center gap-3 text-sm font-bold text-[#333A43]">
-                    <span className="bg-[#FEA183]/20 text-[#B84E2E] p-1.5 rounded-full">
-                      <Check className="w-4 h-4 stroke-[3]" />
-                    </span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-
+        <div className="order-2 lg:order-1 bg-[#333A43] text-white px-6 sm:px-10 lg:px-12 py-12 lg:py-16 flex flex-col justify-center gap-6">
+          <div key={slide} className="space-y-5 animate-fade-in" aria-live={paused ? 'polite' : 'off'}>
+            <p className="font-display font-medium text-xs tracking-[0.25em] uppercase text-[#FEA183]">{active.kicker}</p>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[2.75rem] xl:text-5xl leading-[1.08] tracking-tight">{active.title}</h1>
+            <p className="text-white/75 text-base leading-relaxed max-w-md">{active.description}</p>
+          </div>
+          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 pt-2">
+            <button onClick={() => onNavigate('#categories')} className={pillPrimary}>
+              Explore Products <ArrowRight className="w-4 h-4" />
+            </button>
+            <button onClick={() => requestQuote(active.categoryId)} className={pillGhost}>
+              Request a Quotation
+            </button>
+          </div>
+          <div className="flex items-center gap-3 pt-4">
+            {HERO_SLIDES.map((item, index) => (
               <button
-                onClick={() => onNavigate('#contact')}
-                className="mt-3 border border-[#B84E2E] text-[#333A43] hover:bg-[#FEA183] font-display font-bold text-sm tracking-[0.2em] uppercase px-12 py-4 rounded-full transition-all cursor-pointer"
+                key={item.kicker}
+                onClick={() => setSlide(index)}
+                aria-label={`Show ${item.kicker}`}
+                aria-current={index === slide}
+                className="p-2 -m-2 group bg-transparent border-none cursor-pointer"
               >
-                About Us
+                <span className={`block h-1 rounded-full transition-all ${index === slide ? 'w-10 bg-[#FEA183]' : 'w-5 bg-white/30 group-hover:bg-white/60'}`} />
               </button>
+            ))}
+            <div className="ml-auto flex items-center gap-1">
+              <button onClick={() => setSlide((slide + HERO_SLIDES.length - 1) % HERO_SLIDES.length)} aria-label="Previous slide" className={roundBtn}>
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button onClick={() => setSlide((slide + 1) % HERO_SLIDES.length)} aria-label="Next slide" className={roundBtn}>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+              {!reduceMotion && (
+                <button onClick={() => setPaused((value) => !value)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'} className={roundBtn}>
+                  {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                </button>
+              )}
             </div>
           </div>
         </div>
+
+        <div className="order-1 lg:order-2 relative aspect-[3/2] lg:aspect-auto bg-[#EEF0F3] overflow-hidden">
+          {HERO_SLIDES.map((item, index) => (
+            <img
+              key={item.image}
+              src={item.image}
+              alt={item.alt}
+              width={1536}
+              height={1024}
+              fetchPriority={index === 0 ? 'high' : 'low'}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              aria-hidden={index !== slide}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity ${reduceMotion ? '' : 'duration-1000'} ${
+                index === slide ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
+        </div>
       </section>
 
-      {/* SECTION 3: EQUIPMENT CATEGORIES / SERVICE CARDS */}
-      <section
-        id="categories"
-        className="py-24 bg-[#EEF0F3] text-[#333A43] border-t border-black/5 relative"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center space-y-4 max-w-3xl mx-auto mb-16">
-            <h2 className="font-display font-bold text-4xl sm:text-5xl leading-none tracking-tight uppercase text-[#333A43]">
-              Equipment Categories
-            </h2>
-            <div className="h-1 w-20 bg-[#FEA183] mx-auto" />
-            <p className="text-[#333A43]/70 text-base leading-relaxed">
-              Workwear, safety footwear, geological tools and navigation gear, supplied from Port Sudan.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {CATEGORIES.map((category) => (
-              <div
-                key={category.id}
-                onClick={() => onNavigate(`/categories/${category.id}`)}
-                className="group relative h-80 overflow-hidden rounded-3xl shadow-xl cursor-pointer transition-all duration-300 bg-white"
-              >
-                <img
-                  src={category.imageUrl}
-                  alt={category.name}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#333A43]/95 via-[#333A43]/55 to-transparent transition-opacity" />
-                <div className="absolute top-0 right-0 w-32 h-full bg-[#FEA183]/20 hero-right-slab" />
-                <div className="absolute inset-0 p-8 flex flex-col justify-end items-start z-10">
-                  <span className="font-display font-bold text-2xl text-white tracking-wide uppercase">
-                    {category.name}
-                  </span>
-                  <p className="text-white/70 text-sm mt-2 max-w-xs">{category.description}</p>
-                  <div className="w-8 h-0.5 bg-[#FEA183] mt-4 group-hover:w-20 transition-all duration-300" />
-                </div>
-              </div>
+      {/* 3. PRODUCT COLLECTIONS */}
+      <section id="categories" className="bg-white py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <Reveal className="max-w-2xl mb-10 sm:mb-14">
+            <p className="font-display text-xs tracking-[0.25em] uppercase text-[#B84E2E] mb-3">Collections</p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight">Equipment for every operation</h2>
+          </Reveal>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+            {COLLECTIONS.map((item, index) => (
+              <Reveal key={item.label} delay={index * 0.1} className={index === 2 ? 'col-span-2 md:col-span-1' : ''}>
+                <button
+                  onClick={() => onNavigate(`/categories/${item.categoryId}`)}
+                  className="group block w-full text-left cursor-pointer bg-transparent border-none p-0"
+                >
+                  <div className="overflow-hidden rounded-2xl bg-[#EEF0F3] aspect-[4/5]">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover transition-transform duration-[900ms] ease-out ${reduceMotion ? '' : 'group-hover:scale-[1.05]'} ${
+                        index === 0 ? 'object-[40%_50%]' : index === 1 ? 'object-[55%_50%]' : 'object-[30%_50%]'
+                      }`}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between pt-4">
+                    <span className="font-display font-semibold text-base sm:text-lg tracking-wide uppercase">{item.label}</span>
+                    <ArrowRight className="w-5 h-5 text-[#B84E2E] transition-transform group-hover:translate-x-1" />
+                  </div>
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: TRUSTED BRANDS */}
-      <section id="brands" className="py-16 bg-white border-y border-black/5">
-        <div className="max-w-7xl mx-auto px-6 text-center space-y-8">
-          <span className="text-[#333A43]/40 font-display font-semibold text-xs tracking-widest uppercase block">
-            TRUSTED BRANDS WE CARRY
-          </span>
-          <div className="flex flex-wrap items-center justify-around gap-x-12 gap-y-6">
+      {/* 4. CUSTOM-BRANDED WORKWEAR */}
+      <section id="custom-workwear" className="bg-[#EEF0F3] py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <Reveal className="lg:col-span-7">
+            <div className="overflow-hidden rounded-3xl aspect-[3/2] bg-white">
+              <img
+                src={PHOTOS.workwear}
+                alt="Custom-branded coveralls, shirts, hoodies and safety vests on a rail"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-5 space-y-6">
+            <p className="font-display text-xs tracking-[0.25em] uppercase text-[#B84E2E]">Custom-branded workwear</p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight leading-tight">Uniforms that carry your company logo</h2>
+            <p className="text-[#333A43]/70 leading-relaxed">
+              Coveralls, reflective shirts, hoodies and safety vests made to your specification and branded with your company logo, supplied to teams across Sudan and the region.
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold">
+              {['Coveralls', 'Reflective shirts', 'Branded hoodies', 'Hi-vis safety vests'].map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <span className="bg-[#FEA183]/30 text-[#B84E2E] p-1 rounded-full">
+                    <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <button onClick={() => requestQuote('workwear-hi-vis')} className={`${pillPrimary} mt-2`}>
+              Request a Quotation <ArrowRight className="w-4 h-4" />
+            </button>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. GEOLOGY AND EXPLORATION (asymmetric) */}
+      <section id="geology" className="bg-white py-16 sm:py-24 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center">
+          <Reveal className="lg:col-span-5 lg:pr-14 order-2 lg:order-1 space-y-6">
+            <p className="font-display text-xs tracking-[0.25em] uppercase text-[#B84E2E]">Geology &amp; exploration</p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.05]">Built for the field geologist</h2>
+            <p className="text-[#333A43]/70 leading-relaxed max-w-md">
+              Rock picks, geological compasses, hand lenses and inspection tools sourced for exploration crews working far from the nearest supplier.
+            </p>
+            <button
+              onClick={() => onNavigate('/categories/geology-field-tools')}
+              className="inline-flex items-center gap-2 font-display font-bold text-sm tracking-wider uppercase text-[#333A43] border-b-2 border-[#FEA183] pb-1 hover:text-[#B84E2E] cursor-pointer bg-transparent border-x-0 border-t-0"
+            >
+              View geology tools <ArrowRight className="w-4 h-4" />
+            </button>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-7 order-1 lg:order-2">
+            <div className="overflow-hidden rounded-[2rem] aspect-[3/2] lg:aspect-[4/3] bg-[#EEF0F3]">
+              <img src={PHOTOS.geology} alt="Geological compass, rock pick, hand lens and mineral specimens" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. FEATURED PRODUCTS (real catalogue photographs) */}
+      <section id="featured-products" className="bg-[#EEF0F3] py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
+            <div>
+              <p className="font-display text-xs tracking-[0.25em] uppercase text-[#B84E2E] mb-3">Featured products</p>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight">From the catalogue</h2>
+            </div>
+            <p className="text-sm text-[#333A43]/60 max-w-sm">Real products available through Quartzite. Open a category to see the full range and add items to your quotation request.</p>
+          </Reveal>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            {featured.map((product, index) => (
+              <Reveal key={product.id} delay={(index % 4) * 0.08}>
+                <button
+                  onClick={() => onNavigate(`/categories/${product.category}`)}
+                  className="group block w-full text-left cursor-pointer bg-white rounded-2xl overflow-hidden border-none p-0 shadow-sm hover:shadow-xl transition-shadow duration-300"
+                >
+                  <div className="aspect-square bg-white p-4 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={product.imageUrl}
+                      alt={product.name}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className={`max-w-full max-h-full object-contain transition-transform duration-500 ${reduceMotion ? '' : 'group-hover:scale-105'}`}
+                    />
+                  </div>
+                  <div className="p-4 border-t border-black/5">
+                    <p className="font-sans font-semibold text-sm leading-snug line-clamp-2 min-h-[2.5rem]">{product.name}</p>
+                    <p className="text-[11px] uppercase tracking-widest text-[#333A43]/50 mt-1">
+                      {CATEGORIES.find((category) => category.id === product.category)?.name}
+                    </p>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FIELD EQUIPMENT (charcoal / light gray split) */}
+      <section id="field-equipment" className="grid grid-cols-1 lg:grid-cols-2">
+        <div className="relative min-h-[320px] sm:min-h-[420px] bg-[#EEF0F3] overflow-hidden">
+          <img src={PHOTOS.field} alt="Field backpacks, handheld GPS, compass and notebook" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+        </div>
+        <div className="bg-[#333A43] text-white px-6 sm:px-14 py-14 sm:py-20 flex flex-col justify-center">
+          <Reveal className="space-y-6">
+            <p className="font-display text-xs tracking-[0.25em] uppercase text-[#FEA183]">Field equipment</p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight leading-tight">Gear that goes where the work is</h2>
+            <p className="text-white/70 leading-relaxed max-w-md">
+              Backpacks, handheld GPS units, compasses and field notebooks for exploration and survey teams working in remote terrain.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button onClick={() => onNavigate('/categories/navigation-survey')} className={pillPrimary}>
+                Navigation &amp; survey
+              </button>
+              <button onClick={() => onNavigate('/categories/bags-outdoor-gear')} className={pillGhost}>
+                Bags &amp; outdoor gear
+              </button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 8. MORE FROM THE CATALOGUE (existing categories, catalogue images) */}
+      <section id="catalogue-more" className="bg-white py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <Reveal className="max-w-2xl mb-10 sm:mb-14">
+            <p className="font-display text-xs tracking-[0.25em] uppercase text-[#B84E2E] mb-3">Supplies</p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight">Inspection, protection and site supplies</h2>
+          </Reveal>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            {moreCategories.map((category, index) => (
+              <Reveal key={category.id} delay={index * 0.08}>
+                <button
+                  onClick={() => onNavigate(`/categories/${category.id}`)}
+                  className="group block w-full text-left cursor-pointer bg-transparent border-none p-0"
+                >
+                  <div className="aspect-square rounded-2xl bg-[#EEF0F3] p-5 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={category.imageUrl}
+                      alt={category.name}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className={`max-w-full max-h-full object-contain transition-transform duration-500 ${reduceMotion ? '' : 'group-hover:scale-105'}`}
+                    />
+                  </div>
+                  <p className="pt-3 font-display font-semibold text-sm sm:text-base uppercase tracking-wide">{category.name}</p>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Quartzite + trusted brands (kept from the previous site; ids are used by footer links) */}
+      <section id="about" className="bg-[#EEF0F3] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <Reveal className="mb-10">
+            <p className="font-display text-xs tracking-[0.25em] uppercase text-[#B84E2E] mb-3">Why Quartzite TS</p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight max-w-2xl">Quartzite Trading Services, Port Sudan</h2>
+          </Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
+            {FEATURE_CARDS.slice(0, 3).map((card, index) => (
+              <Reveal key={card.title} delay={index * 0.08}>
+                <div className="border-t-2 border-[#FEA183] pt-5">
+                  <h3 className="font-display font-bold text-base tracking-wide uppercase mb-2">{card.title}</h3>
+                  <p className="text-sm text-[#333A43]/70 leading-relaxed">{card.description}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="brands" className="bg-white py-12 border-y border-black/5">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 text-center space-y-6">
+          <span className="text-[#333A43]/45 font-display font-semibold text-xs tracking-widest uppercase block">Trusted brands we carry</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
             {TRUSTED_BRANDS.map((brand) => (
-              <span
-                key={brand}
-                className="font-display font-bold text-2xl text-black/30 tracking-tight hover:text-[#B84E2E] transition-colors whitespace-nowrap cursor-default uppercase"
-              >
+              <span key={brand} className="font-display font-bold text-lg sm:text-xl text-[#333A43]/30 tracking-tight uppercase whitespace-nowrap">
                 {brand}
               </span>
             ))}
@@ -311,96 +407,15 @@ export default function Home({ onNavigate, onRequestQuote }: HomeProps) {
         </div>
       </section>
 
-      {/* SECTION 5: WHY QUARTZITE TS? */}
-      <section id="why-us" className="py-24 bg-[#333A43] text-white relative overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <Balatro
-            isRotate={false}
-            mouseInteraction={false}
-            pixelFilter={1020}
-            color1="#4A525C"
-            color2="#2A3038"
-            color3="#FEA183"
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center space-y-4 max-w-3xl mx-auto mb-20">
-            <h2 className="font-display font-bold text-4xl sm:text-5xl leading-none tracking-tight uppercase text-white">
-              Why Quartzite TS?
-            </h2>
-            <div className="h-1 w-20 bg-[#FEA183] mx-auto" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {FEATURE_CARDS.map((card, index) => (
-              <div
-                key={index}
-                className="bg-[#1B1F25]/60 hover:bg-[#1B1F25]/80 border border-white/10 hover:border-[#FEA183] p-8 rounded-2xl transition-all duration-300 group shadow-lg"
-              >
-                <div className="p-4 bg-white/5 border border-white/10 rounded-xl inline-block mb-6 group-hover:scale-105 transition-transform duration-300">
-                  {getFeatureIcon(card.iconName)}
-                </div>
-                <h3 className="font-display font-bold text-xl tracking-wide uppercase text-white mb-3">
-                  {card.title}
-                </h3>
-                <p className="text-white/60 text-sm leading-relaxed">{card.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: FEATURE HIGHLIGHT – SAFETY */}
-      <section id="safety" className="grid grid-cols-1 lg:grid-cols-2 text-[#333A43] border-t border-black/5">
-        <div className="bg-[#FEA183] p-12 sm:p-20 xl:py-32 flex flex-col justify-center space-y-8">
-          <div className="space-y-4">
-            <h2 className="font-display font-bold text-4xl sm:text-5xl leading-none tracking-tight uppercase text-[#333A43]">
-              Safety Above All
-            </h2>
-            <div className="h-1 w-16 bg-[#333A43]" />
-          </div>
-
-          <p className="text-[#333A43]/90 text-base leading-relaxed max-w-lg font-medium">
-            In hazardous environments, PPE is your last line of defense. We supply industry-leading protective gear designed for the unique challenges of deep mining and extreme exploration.
-          </p>
-
-          <div className="space-y-4 text-sm font-bold text-[#333A43]">
-            {[
-              'Gas detection & respiratory protection',
-              'High-impact head & face gear',
-              'Technical workwear & extreme weather gear',
-              'Fall protection systems'
-            ].map((text) => (
-              <div key={text} className="flex items-center space-x-3">
-                <div className="bg-[#333A43]/10 p-1.5 rounded-full text-[#333A43]">
-                  <Check className="w-4 h-4 stroke-[3]" />
-                </div>
-                <span>{text}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-4">
-            <button
-              onClick={() => onNavigate('/categories/ppe')}
-              className="bg-[#333A43] hover:bg-[#444C57] text-white font-display font-bold text-sm tracking-wider uppercase px-6 py-3.5 rounded transition-all cursor-pointer inline-flex items-center space-x-2 shadow-lg"
-            >
-              <span>View Safety Catalog</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="relative aspect-square lg:aspect-auto h-full min-h-[400px]">
-          <img
-            src="/images/banners/02-site-safety-mobile.webp"
-            alt="Built for site safety: protective footwear and industrial head protection"
-            className="absolute inset-0 w-full h-full object-contain object-center bg-[#333A43]"
-            loading="lazy"
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute inset-0 bg-[#333A43]/10 pointer-events-none" />
-        </div>
+      {/* 9. CONTACT AND QUOTATION */}
+      <section id="quote-cta" className="bg-[#1B1F25] text-white py-16 sm:py-20">
+        <Reveal className="max-w-3xl mx-auto px-6 text-center space-y-6">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight">Tell us what your team needs</h2>
+          <p className="text-white/70 leading-relaxed">Send a quotation request and a sales engineer will reply within 24 hours.</p>
+          <button onClick={() => onNavigate('#contact')} className={pillPrimary}>
+            Request a Quotation <ArrowRight className="w-4 h-4" />
+          </button>
+        </Reveal>
       </section>
     </div>
   );
