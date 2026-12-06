@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Key, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight, Check, Pause, Play } from 'lucide-react';
@@ -72,6 +72,53 @@ function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; 
     >
       {children}
     </motion.div>
+  );
+}
+
+/** Brand video: plays muted while on screen (never when the visitor prefers reduced motion) and keeps native controls. */
+function VideoShowcase() {
+  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || reduceMotion || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void video.play().catch(() => undefined);
+        else video.pause();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [reduceMotion]);
+
+  return (
+    <section id="video" className="bg-[#1B1F25] py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <Reveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-3">
+          <p className="font-display text-xs tracking-[0.25em] uppercase text-[#FEA183]">Quartzite in the field</p>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-white">Equipped for every challenge</h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="overflow-hidden rounded-3xl shadow-2xl bg-black aspect-video">
+            <video
+              ref={ref}
+              className="w-full h-full object-cover"
+              src="/hero-equipped.mp4"
+              poster="/images/homepage/video-poster.webp"
+              muted
+              loop
+              playsInline
+              controls
+              preload="none"
+              aria-label="Quartzite Trading Services: equipped for every challenge"
+            />
+          </div>
+        </Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -181,6 +228,34 @@ export default function Home({ onNavigate, onRequestQuote }: HomeProps) {
         </div>
       </section>
 
+      {/* PROMOTION: custom-branded workwear banner (real link into the quotation form) */}
+      <section id="promotion" className="bg-white pt-6 sm:pt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <a
+            href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              requestQuote('workwear-hi-vis');
+            }}
+            aria-label="Request a quotation for custom designed safety wear with your logo"
+            className="block overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FEA183]"
+          >
+            <picture>
+              <source media="(max-width: 767px)" srcSet="/images/promo/custom-workwear-mobile.webp" width={1122} height={1402} />
+              <img
+                src="/images/promo/custom-workwear-desktop.webp"
+                alt="Custom designed safety wear with your logo: branded uniforms, coveralls and high-visibility workwear"
+                width={2000}
+                height={667}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto"
+              />
+            </picture>
+          </a>
+        </div>
+      </section>
+
       {/* 3. PRODUCT COLLECTIONS */}
       <section id="categories" className="bg-white py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
@@ -216,6 +291,8 @@ export default function Home({ onNavigate, onRequestQuote }: HomeProps) {
           </div>
         </div>
       </section>
+
+      <VideoShowcase />
 
       {/* 4. CUSTOM-BRANDED WORKWEAR */}
       <section id="custom-workwear" className="bg-[#EEF0F3] py-16 sm:py-24">
