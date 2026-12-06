@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef, ChangeEvent, FormEvent } from 'react';
 import { CATEGORIES } from '../data';
-import { Check, Mail, Phone, MapPin, Loader2 } from 'lucide-react';
+import { Check, Mail, Phone, MapPin, Loader2, Trash2, ShoppingBag } from 'lucide-react';
 import { INQUIRY_ERRORS, submitInquiry } from '../lib/inquiry';
+import { formatRequestItems, requestList, useRequestList } from '../lib/requestList';
 
 interface ContactFormProps {
   preselectedCategoryId?: string;
@@ -11,6 +12,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
   const [formData, setFormData] = useState({
     name: '',
     company: '',
+    position: '',
     email: '',
     phone: '',
     category: '',
@@ -18,6 +20,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
     website: ''
   });
   const [reference, setReference] = useState<string | null>(null);
+  const items = useRequestList();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const sending = useRef(false); // blocks a second click in the same tick, before the button re-renders
@@ -41,8 +44,8 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
     if (sending.current) return;
 
     // Quick validation
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setValidationError('Please fill out all required fields: Name, Email, and Message.');
+    if (!formData.name.trim() || !formData.email.trim() || (!formData.message.trim() && items.length === 0)) {
+      setValidationError('Please fill out all required fields: Name, Email, and Message (or add items to your request).');
       return;
     }
     setValidationError('');
@@ -50,7 +53,21 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
     sending.current = true;
     setIsSubmitting(true);
     const categoryName = CATEGORIES.find(category => category.id === formData.category)?.name ?? '';
-    const result = await submitInquiry({ ...formData, category: categoryName });
+    // Position and the request list travel inside the message so staff see them in the inbox
+    const message = [
+      formData.position.trim() && `Position in company: ${formData.position.trim()}`,
+      formData.message.trim(),
+      formatRequestItems(items),
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+    if (message.length > 4000) {
+      sending.current = false;
+      setIsSubmitting(false);
+      setValidationError('Your message and item list are too long to send together. Please shorten the message or remove some items.');
+      return;
+    }
+    const result = await submitInquiry({ ...formData, message, category: categoryName });
     sending.current = false;
     setIsSubmitting(false);
     if (result.ok === false) {
@@ -59,6 +76,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
     }
     setReference(result.reference);
     setIsSubmitted(true);
+    requestList.clear();
   };
 
   return (
@@ -159,6 +177,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                       setFormData({
                         name: '',
                         company: '',
+                        position: '',
                         email: '',
                         phone: '',
                         category: '',
@@ -214,8 +233,25 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                     </div>
                   </div>
 
-                  {/* Two column grid email + phone */}
+                  {/* Position + email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-1.5">
+                      <label htmlFor="position" className="block text-xs font-bold font-display uppercase tracking-widest text-[#333A43]/60">
+                        POSITION IN COMPANY
+                      </label>
+                      <input
+                        id="position"
+                        type="text"
+                        name="position"
+                        maxLength={80}
+                        autoComplete="organization-title"
+                        value={formData.position}
+                        onChange={handleChange}
+                        placeholder="e.g. Procurement Manager"
+                        className="w-full bg-black/5 border border-black/10 focus:border-[#333A43] focus:ring-1 focus:ring-[#333A43] rounded-lg px-4 py-3 text-sm text-[#333A43] outline-none transition-all placeholder:text-black/30"
+                      />
+                    </div>
+
                     <div className="space-y-1.5">
                       <label htmlFor="email" className="block text-xs font-bold font-display uppercase tracking-widest text-[#333A43]/60">
                         EMAIL <span className="text-rose-600">*</span>
@@ -231,7 +267,10 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                         className="w-full bg-black/5 border border-black/10 focus:border-[#333A43] focus:ring-1 focus:ring-[#333A43] rounded-lg px-4 py-3 text-sm text-[#333A43] outline-none transition-all placeholder:text-black/30"
                       />
                     </div>
+                  </div>
 
+                  {/* Phone + product interest */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-1.5">
                       <label htmlFor="phone" className="block text-xs font-bold font-display uppercase tracking-widest text-[#333A43]/60">
                         PHONE
@@ -246,38 +285,86 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                         className="w-full bg-black/5 border border-black/10 focus:border-[#333A43] focus:ring-1 focus:ring-[#333A43] rounded-lg px-4 py-3 text-sm text-[#333A43] outline-none transition-all placeholder:text-black/30"
                       />
                     </div>
+
+                    <div className="space-y-1.5">
+                      <label htmlFor="category" className="block text-xs font-bold font-display uppercase tracking-widest text-[#333A43]/60">
+                        PRODUCT INTEREST
+                      </label>
+                      <select
+                        id="category"
+                        name="category"
+                        value={formData.category}
+                        onChange={handleChange}
+                        className="w-full bg-black/5 border border-black/10 focus:border-[#333A43] focus:ring-1 focus:ring-[#333A43] rounded-lg px-4 py-3 text-sm text-[#333A43] outline-none transition-all"
+                      >
+                        <option value="" className="text-black/60">Select a category...</option>
+                        {CATEGORIES.map(category => (
+                          <option key={category.id} value={category.id}>
+                            {category.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
-                  {/* Dropdown Product Interest */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="category" className="block text-xs font-bold font-display uppercase tracking-widest text-[#333A43]/60">
-                      PRODUCT INTEREST
-                    </label>
-                    <select
-                      id="category"
-                      name="category"
-                      value={formData.category}
-                      onChange={handleChange}
-                      className="w-full bg-black/5 border border-black/10 focus:border-[#333A43] focus:ring-1 focus:ring-[#333A43] rounded-lg px-4 py-3 text-sm text-[#333A43] outline-none transition-all"
-                    >
-                      <option value="" className="text-black/60">Select a category...</option>
-                      {CATEGORIES.map(category => (
-                        <option key={category.id} value={category.id}>
-                          {category.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  {/* Request list (items added from the catalog) */}
+                  {items.length > 0 && (
+                    <div className="rounded-xl border border-black/10 bg-black/[0.03] p-4 space-y-3" aria-label="Items in your request">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2 font-display font-bold text-xs uppercase tracking-widest text-[#333A43]">
+                          <ShoppingBag className="w-4 h-4 text-[#B84E2E]" />
+                          <span>Your request ({items.length} item{items.length === 1 ? '' : 's'})</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => requestList.clear()}
+                          className="text-[11px] font-bold uppercase tracking-widest text-[#333A43]/50 hover:text-rose-600 bg-transparent border-none cursor-pointer"
+                        >
+                          Clear all
+                        </button>
+                      </div>
+                      <ul className="divide-y divide-black/5 max-h-64 overflow-y-auto">
+                        {items.map(item => (
+                          <li key={item.id} className="flex items-center gap-3 py-2.5">
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-semibold text-[#333A43] truncate">{item.name}</p>
+                              <p className="text-[11px] text-[#333A43]/50 truncate">{[item.brand, item.sku].filter(Boolean).join(' • ')}</p>
+                            </div>
+                            <label className="sr-only" htmlFor={`qty-${item.id}`}>Quantity for {item.name}</label>
+                            <input
+                              id={`qty-${item.id}`}
+                              type="number"
+                              min={1}
+                              max={99999}
+                              inputMode="numeric"
+                              value={item.quantity}
+                              onChange={e => requestList.setQuantity(item.id, Number(e.target.value))}
+                              className="w-20 bg-white border border-black/10 rounded-lg px-2 py-2 text-sm text-center text-[#333A43] outline-none focus:border-[#333A43]"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => requestList.remove(item.id)}
+                              aria-label={`Remove ${item.name}`}
+                              className="p-2 text-[#333A43]/40 hover:text-rose-600 bg-transparent border-none cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   {/* Textarea Message */}
                   <div className="space-y-1.5">
                     <label htmlFor="message" className="block text-xs font-bold font-display uppercase tracking-widest text-[#333A43]/60">
-                      MESSAGE <span className="text-rose-600">*</span>
+                      MESSAGE {items.length === 0 && <span className="text-rose-600">*</span>}
                     </label>
                     <textarea
                       id="message"
                       name="message"
-                      required
+                      required={items.length === 0}
+                      maxLength={1000}
                       rows={4}
                       value={formData.message}
                       onChange={handleChange}
