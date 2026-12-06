@@ -1,6 +1,7 @@
-import { useState, useEffect, ChangeEvent, FormEvent } from 'react';
+import { useState, useEffect, useRef, ChangeEvent, FormEvent } from 'react';
 import { CATEGORIES } from '../data';
 import { Check, Mail, Phone, MapPin, Loader2 } from 'lucide-react';
+import { INQUIRY_ERRORS, submitInquiry } from '../lib/inquiry';
 
 interface ContactFormProps {
   preselectedCategoryId?: string;
@@ -13,10 +14,13 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
     email: '',
     phone: '',
     category: '',
-    message: ''
+    message: '',
+    website: ''
   });
+  const [reference, setReference] = useState<string | null>(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const sending = useRef(false); // blocks a second click in the same tick, before the button re-renders
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [validationError, setValidationError] = useState('');
 
@@ -32,23 +36,29 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
     if (validationError) setValidationError('');
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    
+    if (sending.current) return;
+
     // Quick validation
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setValidationError('Please fill out all required fields: Name, Email, and Message.');
       return;
     }
     setValidationError('');
 
+    sending.current = true;
     setIsSubmitting(true);
-    
-    // Simulate API storage delay
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 1200);
+    const categoryName = CATEGORIES.find(category => category.id === formData.category)?.name ?? '';
+    const result = await submitInquiry({ ...formData, category: categoryName });
+    sending.current = false;
+    setIsSubmitting(false);
+    if (result.ok === false) {
+      setValidationError(INQUIRY_ERRORS[result.reason]);
+      return;
+    }
+    setReference(result.reference);
+    setIsSubmitted(true);
   };
 
   return (
@@ -139,18 +149,20 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                     </p>
                   </div>
                   <div className="border-t border-black/5 pt-6 max-w-sm mx-auto text-xs text-black/40">
-                    Confirmation Code: <span className="font-mono text-black/60">QZ-{Math.floor(100000 + Math.random() * 900000)}</span>
+                    {reference && <>Reference: <span className="font-mono text-black/60">{reference}</span></>}
                   </div>
                   <button
                     onClick={() => {
                       setIsSubmitted(false);
+                      setReference(null);
                       setFormData({
                         name: '',
                         company: '',
                         email: '',
                         phone: '',
                         category: '',
-                        message: ''
+                        message: '',
+                        website: ''
                       });
                     }}
                     className="mt-4 px-6 py-2.5 bg-[#16243D] hover:bg-[#20314e] text-white font-sans text-xs font-bold tracking-wider rounded uppercase transition-colors pointer-events-auto cursor-pointer"
@@ -159,7 +171,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="relative space-y-6">
                   {/* Validation Error banner inside page context */}
                   {validationError && (
                     <div className="p-4 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-600 font-semibold animate-fade-in uppercase">
@@ -273,12 +285,23 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                     />
                   </div>
 
+                  {/* Honeypot: hidden from people, filled in by bots */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="website">Leave this field empty</label>
+                    <input id="website" type="text" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+                  </div>
+
+                  <p className="text-xs text-[#16243D]/50">
+                    By sending this request you agree that Quartzite Trading Services may contact you about it and keep your details to prepare a quotation.
+                  </p>
+
                   {/* Submit Button - Dark Navy Background, White Text, full width */}
                   <button
                     id="quote-submit-btn"
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#16243D] hover:bg-[#20314e] text-white font-display font-semibold py-4 px-6 tracking-widest uppercase rounded-lg transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 shadow-lg"
+                    aria-busy={isSubmitting}
+                    className="w-full disabled:opacity-70 disabled:cursor-not-allowed bg-[#16243D] hover:bg-[#20314e] text-white font-display font-semibold py-4 px-6 tracking-widest uppercase rounded-lg transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 shadow-lg"
                   >
                     {isSubmitting ? (
                       <>
