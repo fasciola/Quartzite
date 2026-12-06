@@ -37,7 +37,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
       id="main-header"
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#0a0f1d]/90 backdrop-blur-md py-4 border-b border-white/10 shadow-lg shadow-black/40'
+          ? 'bg-[#030D26]/90 backdrop-blur-md py-4 border-b border-white/10 shadow-lg shadow-black/40'
           : 'bg-transparent py-6'
       }`}
     >
@@ -60,7 +60,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <button
             onClick={() => onNavigate('/')}
             className={`font-sans text-xs tracking-wider font-bold uppercase py-1 focus:outline-none cursor-pointer border-none bg-transparent ${
-              currentPath === '/' ? 'text-[#B8A99A]' : 'text-white/75 hover:text-white transition-colors'
+              currentPath === '/' ? 'text-[#00E5FF]' : 'text-white/75 hover:text-white transition-colors'
             }`}
           >
             HOME
@@ -73,7 +73,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 key={item.label}
                 onClick={() => onNavigate(item.target)}
                 className={`font-sans text-xs tracking-wider font-bold uppercase transition-colors cursor-pointer focus:outline-none border-none bg-transparent ${
-                  isActive ? 'text-[#B8A99A] border-b border-[#B8A99A]' : 'text-white/75 hover:text-white'
+                  isActive ? 'text-[#00E5FF] border-b border-[#00E5FF]' : 'text-white/75 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -86,7 +86,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <div className="hidden md:block">
           <button
             onClick={() => onNavigate('#contact')}
-            className="bg-[#B8A99A] hover:bg-[#a69687] text-[#0a1424] font-sans font-bold text-xs tracking-wider uppercase px-5 py-2.5 rounded shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer focus:ring-2 focus:ring-[#B8A99A]/50 border-none"
+            className="bg-[#00E5FF] hover:bg-[#00C4DB] text-[#030D26] font-sans font-bold text-xs tracking-wider uppercase px-5 py-2.5 rounded shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer focus:ring-2 focus:ring-[#00E5FF]/50 border-none"
           >
             REQUEST QUOTE
           </button>
@@ -96,7 +96,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <div className="md:hidden flex items-center">
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 text-white hover:text-[#B8A99A] transition-colors focus:outline-none"
+            className="p-2 text-white hover:text-[#00E5FF] transition-colors focus:outline-none"
             aria-label="Toggle Mobile Menu"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -106,7 +106,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
       {/* Mobile Menu Panel */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[60px] bg-[#0a0a0f]/98 backdrop-blur-lg z-40 border-t border-white/10 animate-fade-in flex flex-col justify-between overflow-y-auto pb-10">
+        <div className="md:hidden fixed inset-0 top-[60px] bg-[#020918]/98 backdrop-blur-lg z-40 border-t border-white/10 animate-fade-in flex flex-col justify-between overflow-y-auto pb-10">
           <div className="px-6 py-6 space-y-7">
             {/* Nav links */}
             <div className="space-y-4">
@@ -118,7 +118,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   setIsMobileMenuOpen(false);
                   onNavigate('/');
                 }}
-                className="w-full text-left py-2 font-sans font-semibold text-lg text-white hover:text-[#B8A99A] border-b border-white/5"
+                className="w-full text-left py-2 font-sans font-semibold text-lg text-white hover:text-[#00E5FF] border-b border-white/5"
               >
                 Home
               </button>
@@ -129,7 +129,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                     setIsMobileMenuOpen(false);
                     onNavigate(item.target);
                   }}
-                  className="w-full text-left py-2 font-sans font-semibold text-lg text-white hover:text-[#B8A99A] border-b border-white/5"
+                  className="w-full text-left py-2 font-sans font-semibold text-lg text-white hover:text-[#00E5FF] border-b border-white/5"
                 >
                   {item.label}
                 </button>
@@ -148,7 +148,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                     onClick={() => handleCategoryClick(category.id)}
                     className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 rounded-lg group transition-colors"
                   >
-                    <span className="font-sans font-medium text-sm text-white/90 group-hover:text-[#B8A99A] block">
+                    <span className="font-sans font-medium text-sm text-white/90 group-hover:text-[#00E5FF] block">
                       {category.name}
                     </span>
                   </button>
@@ -164,7 +164,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 setIsMobileMenuOpen(false);
                 onNavigate('#contact');
               }}
-              className="w-full bg-[#B8A99A] hover:bg-[#a69687] text-[#16243D] text-center font-display font-bold py-3.5 rounded tracking-widest uppercase transition-colors"
+              className="w-full bg-[#00E5FF] hover:bg-[#00C4DB] text-[#06205A] text-center font-display font-bold py-3.5 rounded tracking-widest uppercase transition-colors"
             >
               Request Quote
             </button>

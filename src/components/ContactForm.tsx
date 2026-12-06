@@ -62,10 +62,10 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#16243D] text-white border-t border-white/10 relative overflow-hidden">
+    <section id="contact" className="py-24 bg-[#06205A] text-white border-t border-white/10 relative overflow-hidden">
       {/* Background graphic elements */}
-      <div className="absolute right-0 bottom-0 w-[400px] h-[400px] bg-[#B8A99A]/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute left-0 top-0 w-[300px] h-[300px] bg-[#7E9CE3]/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute right-0 bottom-0 w-[400px] h-[400px] bg-[#00E5FF]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute left-0 top-0 w-[300px] h-[300px] bg-[#5BB4FF]/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -73,13 +73,13 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
           {/* Left Column: Information */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4">
-              <span className="text-[#B8A99A] font-display font-medium text-xs tracking-widest block uppercase">
+              <span className="text-[#00E5FF] font-display font-medium text-xs tracking-widest block uppercase">
                 GET IN TOUCH
               </span>
               <h2 className="font-display font-bold text-4xl sm:text-5xl leading-none text-white tracking-tight uppercase">
                 REQUEST A QUOTE
               </h2>
-              <div className="h-1 w-20 bg-[#B8A99A]" />
+              <div className="h-1 w-20 bg-[#00E5FF]" />
               <p className="text-white/80 text-base leading-relaxed max-w-lg">
                 Need bulk pricing or specialized instrumentation? Our technical sales team is ready to assist.
               </p>
@@ -92,7 +92,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-display font-bold text-xs tracking-wider text-[#B8A99A] uppercase">
+                  <h4 className="font-display font-bold text-xs tracking-wider text-[#00E5FF] uppercase">
                     HEADQUARTERS
                   </h4>
                   <p className="text-white text-sm mt-0.5 font-medium">Sudan - Port Sudan - Aljamaa St</p>
@@ -104,11 +104,11 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-display font-bold text-xs tracking-wider text-[#B8A99A] uppercase">
+                  <h4 className="font-display font-bold text-xs tracking-wider text-[#00E5FF] uppercase">
                     PHONE
                   </h4>
-                  <a href="tel:+249906069191" className="text-white text-sm hover:text-[#B8A99A] transition-colors mt-0.5 font-medium block"><bdi>+249 9060 691 91</bdi></a>
-                  <a href="tel:+249912846141" className="text-white text-sm hover:text-[#B8A99A] transition-colors mt-0.5 font-medium block"><bdi>+249 9128 461 41</bdi></a>
+                  <a href="tel:+249906069191" className="text-white text-sm hover:text-[#00E5FF] transition-colors mt-0.5 font-medium block"><bdi>+249 9060 691 91</bdi></a>
+                  <a href="tel:+249912846141" className="text-white text-sm hover:text-[#00E5FF] transition-colors mt-0.5 font-medium block"><bdi>+249 9128 461 41</bdi></a>
                 </div>
               </div>
 
@@ -117,11 +117,11 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-display font-bold text-xs tracking-wider text-[#B8A99A] uppercase">
+                  <h4 className="font-display font-bold text-xs tracking-wider text-[#00E5FF] uppercase">
                     EMAIL
                   </h4>
-                  <a href="mailto:Info@quartzite-ls.com" className="text-white text-sm hover:text-[#B8A99A] transition-colors mt-0.5 font-medium block">
-                    Info@quartzite-ls.com
+                  <a href="mailto:Info@quartzite-ts.com" className="text-white text-sm hover:text-[#00E5FF] transition-colors mt-0.5 font-medium block">
+                    Info@quartzite-ts.com
                   </a>
                 </div>
               </div>
@@ -135,18 +135,18 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
 
           {/* Right Column: Clean White Card with inputs */}
           <div className="lg:col-span-7">
-            <div className="bg-white text-[#16243D] p-8 md:p-10 rounded-2xl shadow-2xl border border-black/5">
+            <div className="bg-white text-[#06205A] p-8 md:p-10 rounded-2xl shadow-2xl border border-black/5">
               {isSubmitted ? (
                 <div className="py-12 text-center space-y-6 animate-fade-in">
                   <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto text-emerald-600 border border-emerald-100">
                     <Check className="w-8 h-8" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="font-display font-bold text-2xl uppercase tracking-tight text-[#16243D]">
+                    <h3 className="font-display font-bold text-2xl uppercase tracking-tight text-[#06205A]">
                       Inquiry Received
                     </h3>
-                    <p className="text-[#16243D]/70 text-sm max-w-md mx-auto font-sans">
-                      Thank you! Your quotation request file has been logged into our sales queue. A technical sales engineer will contact you at <span className="font-semibold text-[#16243D]">{formData.email}</span> within 24 hours.
+                    <p className="text-[#06205A]/70 text-sm max-w-md mx-auto font-sans">
+                      Thank you! Your quotation request file has been logged into our sales queue. A technical sales engineer will contact you at <span className="font-semibold text-[#06205A]">{formData.email}</span> within 24 hours.
                     </p>
                   </div>
                   <div className="border-t border-black/5 pt-6 max-w-sm mx-auto text-xs text-black/40">
@@ -166,7 +166,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                         website: ''
                       });
                     }}
-                    className="mt-4 px-6 py-2.5 bg-[#16243D] hover:bg-[#20314e] text-white font-sans text-xs font-bold tracking-wider rounded uppercase transition-colors pointer-events-auto cursor-pointer"
+                    className="mt-4 px-6 py-2.5 bg-[#06205A] hover:bg-[#0E3377] text-white font-sans text-xs font-bold tracking-wider rounded uppercase transition-colors pointer-events-auto cursor-pointer"
                   >
                     Submit Another Request
                   </button>
@@ -183,7 +183,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   {/* Two column grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-1.5">
-                      <label htmlFor="name" className="block text-xs font-bold font-display uppercase tracking-widest text-[#16243D]/60">
+                      <label htmlFor="name" className="block text-xs font-bold font-display uppercase tracking-widest text-[#06205A]/60">
                         NAME <span className="text-rose-600">*</span>
                       </label>
                       <input
@@ -194,12 +194,12 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="John Doe"
-                        className="w-full bg-black/5 border border-black/10 focus:border-[#16243D] focus:ring-1 focus:ring-[#16243D] rounded-lg px-4 py-3 text-sm text-[#16243D] outline-none transition-all placeholder:text-black/30"
+                        className="w-full bg-black/5 border border-black/10 focus:border-[#06205A] focus:ring-1 focus:ring-[#06205A] rounded-lg px-4 py-3 text-sm text-[#06205A] outline-none transition-all placeholder:text-black/30"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="company" className="block text-xs font-bold font-display uppercase tracking-widest text-[#16243D]/60">
+                      <label htmlFor="company" className="block text-xs font-bold font-display uppercase tracking-widest text-[#06205A]/60">
                         COMPANY
                       </label>
                       <input
@@ -209,7 +209,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                         value={formData.company}
                         onChange={handleChange}
                         placeholder="Mining Corp Ltd"
-                        className="w-full bg-black/5 border border-black/10 focus:border-[#16243D] focus:ring-1 focus:ring-[#16243D] rounded-lg px-4 py-3 text-sm text-[#16243D] outline-none transition-all placeholder:text-black/30"
+                        className="w-full bg-black/5 border border-black/10 focus:border-[#06205A] focus:ring-1 focus:ring-[#06205A] rounded-lg px-4 py-3 text-sm text-[#06205A] outline-none transition-all placeholder:text-black/30"
                       />
                     </div>
                   </div>
@@ -217,7 +217,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   {/* Two column grid email + phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-1.5">
-                      <label htmlFor="email" className="block text-xs font-bold font-display uppercase tracking-widest text-[#16243D]/60">
+                      <label htmlFor="email" className="block text-xs font-bold font-display uppercase tracking-widest text-[#06205A]/60">
                         EMAIL <span className="text-rose-600">*</span>
                       </label>
                       <input
@@ -228,12 +228,12 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="john@example.com"
-                        className="w-full bg-black/5 border border-black/10 focus:border-[#16243D] focus:ring-1 focus:ring-[#16243D] rounded-lg px-4 py-3 text-sm text-[#16243D] outline-none transition-all placeholder:text-black/30"
+                        className="w-full bg-black/5 border border-black/10 focus:border-[#06205A] focus:ring-1 focus:ring-[#06205A] rounded-lg px-4 py-3 text-sm text-[#06205A] outline-none transition-all placeholder:text-black/30"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="phone" className="block text-xs font-bold font-display uppercase tracking-widest text-[#16243D]/60">
+                      <label htmlFor="phone" className="block text-xs font-bold font-display uppercase tracking-widest text-[#06205A]/60">
                         PHONE
                       </label>
                       <input
@@ -243,14 +243,14 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+1 234 567 890"
-                        className="w-full bg-black/5 border border-black/10 focus:border-[#16243D] focus:ring-1 focus:ring-[#16243D] rounded-lg px-4 py-3 text-sm text-[#16243D] outline-none transition-all placeholder:text-black/30"
+                        className="w-full bg-black/5 border border-black/10 focus:border-[#06205A] focus:ring-1 focus:ring-[#06205A] rounded-lg px-4 py-3 text-sm text-[#06205A] outline-none transition-all placeholder:text-black/30"
                       />
                     </div>
                   </div>
 
                   {/* Dropdown Product Interest */}
                   <div className="space-y-1.5">
-                    <label htmlFor="category" className="block text-xs font-bold font-display uppercase tracking-widest text-[#16243D]/60">
+                    <label htmlFor="category" className="block text-xs font-bold font-display uppercase tracking-widest text-[#06205A]/60">
                       PRODUCT INTEREST
                     </label>
                     <select
@@ -258,7 +258,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                       name="category"
                       value={formData.category}
                       onChange={handleChange}
-                      className="w-full bg-black/5 border border-black/10 focus:border-[#16243D] focus:ring-1 focus:ring-[#16243D] rounded-lg px-4 py-3 text-sm text-[#16243D] outline-none transition-all"
+                      className="w-full bg-black/5 border border-black/10 focus:border-[#06205A] focus:ring-1 focus:ring-[#06205A] rounded-lg px-4 py-3 text-sm text-[#06205A] outline-none transition-all"
                     >
                       <option value="" className="text-black/60">Select a category...</option>
                       {CATEGORIES.map(category => (
@@ -271,7 +271,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
 
                   {/* Textarea Message */}
                   <div className="space-y-1.5">
-                    <label htmlFor="message" className="block text-xs font-bold font-display uppercase tracking-widest text-[#16243D]/60">
+                    <label htmlFor="message" className="block text-xs font-bold font-display uppercase tracking-widest text-[#06205A]/60">
                       MESSAGE <span className="text-rose-600">*</span>
                     </label>
                     <textarea
@@ -282,7 +282,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Tell us about your requirements..."
-                      className="w-full bg-black/5 border border-black/10 focus:border-[#16243D] focus:ring-1 focus:ring-[#16243D] rounded-lg px-4 py-3 text-sm text-[#16243D] outline-none transition-all placeholder:text-black/30 resize-none"
+                      className="w-full bg-black/5 border border-black/10 focus:border-[#06205A] focus:ring-1 focus:ring-[#06205A] rounded-lg px-4 py-3 text-sm text-[#06205A] outline-none transition-all placeholder:text-black/30 resize-none"
                     />
                   </div>
 
@@ -292,7 +292,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                     <input id="website" type="text" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
                   </div>
 
-                  <p className="text-xs text-[#16243D]/50">
+                  <p className="text-xs text-[#06205A]/50">
                     By sending this request you agree that Quartzite Trading Services may contact you about it and keep your details to prepare a quotation.
                   </p>
 
@@ -302,7 +302,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                     type="submit"
                     disabled={isSubmitting}
                     aria-busy={isSubmitting}
-                    className="w-full disabled:opacity-70 disabled:cursor-not-allowed bg-[#16243D] hover:bg-[#20314e] text-white font-display font-semibold py-4 px-6 tracking-widest uppercase rounded-lg transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 shadow-lg"
+                    className="w-full disabled:opacity-70 disabled:cursor-not-allowed bg-[#06205A] hover:bg-[#0E3377] text-white font-display font-semibold py-4 px-6 tracking-widest uppercase rounded-lg transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 shadow-lg"
                   >
                     {isSubmitting ? (
                       <>
