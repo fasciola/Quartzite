@@ -51,5 +51,12 @@ export const CATEGORIES: Category[] = [
     description: 'Tactical bags and outdoor accessories for field crews and remote operations.',
     imageUrl: `${IMAGE_BASE}/Tactical_MOLLE_Backpack_Jungle_Camouflage.jpg`,
     longDescription: 'Tactical bags and outdoor accessories for field crews and remote operations. Browse the active Quartzite catalog and submit an enquiry for current commercial availability.'
+  },
+  {
+    id: 'gloves',
+    name: 'Gloves',
+    description: 'Work and protective gloves for industrial, field and site operations.',
+    imageUrl: `${IMAGE_BASE}/products/prod_1789481109917_php3r.jpeg`,
+    longDescription: 'Work and protective gloves for industrial, field and site operations. Browse the active Quartzite catalog and submit an enquiry for current commercial availability.'
   }
 ];

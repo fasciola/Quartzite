@@ -15,8 +15,8 @@ export const FEATURE_CARDS: FeatureCard[] = [
     iconName: 'Zap'
   },
   {
-    title: 'DUBAI HUB ADVANTAGE',
-    description: 'Strategic warehousing in the UAE allows for rapid deployment and efficient supply chain management.',
+    title: 'PORT SUDAN BASE',
+    description: 'Our Port Sudan base allows for rapid deployment and efficient supply chain management.',
     iconName: 'MapPin'
   },
   {

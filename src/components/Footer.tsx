@@ -23,11 +23,11 @@ export default function Footer({ onNavigate }: FooterProps) {
     if (activeModal === 'terms') {
       return (
         <div className="space-y-4">
-          <p>Welcome to Quartzite Trading Services LLC. By requesting quotation metrics or purchasing instrumentation systems through our Dubai facilities, you consent to our business terms and conditions as stipulated below:</p>
+          <p>Welcome to Quartzite Trading Services LLC. By requesting quotation metrics or purchasing instrumentation systems through Quartzite, you consent to our business terms and conditions as stipulated below:</p>
           <ul className="list-disc pl-5 space-y-2 text-white/80">
             <li><strong>Official Quotes:</strong> All requested pricing is provided in PDF format valid for up to 30 calendar days from the date of issue.</li>
             <li><strong>Warranty Protection:</strong> All supplies are genuine authorized OEM imports covered under manufacturer global warranties.</li>
-            <li><strong>Jurisdiction:</strong> Disputes involving procurement contracts are governed under the active legal jurisdiction of Dubai, United Arab Emirates (UAE).</li>
+            <li><strong>Jurisdiction:</strong> Disputes involving procurement contracts are governed under the applicable laws of the Republic of Sudan.</li>
           </ul>
         </div>
       );
@@ -47,9 +47,9 @@ export default function Footer({ onNavigate }: FooterProps) {
     if (activeModal === 'shipping') {
       return (
         <div className="space-y-4">
-          <p>Through our central hub coordinates in the United Arab Emirates, Quartzite Trading Services LLC operates rapid-deployment heavy marine and air logistics paths across the Middle East and Africa (MEA):</p>
+          <p>From our base in Port Sudan, Quartzite Trading Services LLC arranges marine, air and road logistics across Sudan and the wider Middle East and Africa (MEA) region:</p>
           <ul className="list-disc pl-5 space-y-2 text-white/80">
-            <li><strong>Port Authorities:</strong> Active direct shipments dispatched from Dubai Ports (Jebel Ali Free Zone and Port Rashid) to core MEA logistics keys.</li>
+            <li><strong>Port Authorities:</strong> Shipments are received and cleared through Port Sudan and forwarded to your site.</li>
             <li><strong>Custom Clearance Docs:</strong> Complete certificates of origin, certified weight clearances, and dangerous goods declarations are managed in-house.</li>
             <li><strong>Hazmat Guarding:</strong> Delicate tools, high-capacity batteries, and explosive-safe exploration gear are fully secured for shipping compliance.</li>
           </ul>
@@ -73,7 +73,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <span className="font-display font-bold tracking-wider text-lg">QUARTZITE TS</span>
           </div>
           <p className="text-white/60 text-sm leading-relaxed max-w-sm">
-            Premium geological instruments, mining tools, and PPE for extreme conditions. Based in Dubai, serving the Middle East and Africa.
+            Premium geological instruments, mining tools, and PPE for extreme conditions. Based in Port Sudan, Sudan, serving the Middle East and Africa.
           </p>
         </div>
 

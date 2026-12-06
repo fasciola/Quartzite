@@ -48,8 +48,8 @@ export async function submitInquiry(input: InquiryInput): Promise<InquiryResult>
 }
 
 export const INQUIRY_ERRORS: Record<Exclude<InquiryResult, { ok: true }>['reason'], string> = {
-  unavailable: 'Online requests are temporarily unavailable. Please email info@quartzite-ts.com.',
-  too_many: 'You have sent several requests recently. Please wait a while or email info@quartzite-ts.com.',
+  unavailable: 'Online requests are temporarily unavailable. Please email Info@quartzite-ls.com.',
+  too_many: 'You have sent several requests recently. Please wait a while or email Info@quartzite-ls.com.',
   invalid: 'Please check your name, email and message, then try again.',
-  failed: 'We could not send your request. Please try again or email info@quartzite-ts.com.',
+  failed: 'We could not send your request. Please try again or email Info@quartzite-ls.com.',
 };

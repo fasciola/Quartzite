@@ -47,7 +47,7 @@ export default function Home({ onNavigate }: HomeProps) {
   };
 
   const tabContent = {
-    about: 'Quartzite Trading Services is based in Dubai, specializing in the sourcing and distribution of high-end geological and mining instrumentation for remote desert exploration and deep underground mining environments.',
+    about: 'Quartzite Trading Services is based in Port Sudan, Sudan, specializing in the sourcing and distribution of high-end geological and mining instrumentation for remote desert exploration and deep underground mining environments.',
     mission: 'Our mission is to equip mining operators, geologists, and exploration professionals with certified, durable, and field-ready tools that perform reliably in extreme conditions.',
     vision: 'Our vision is to become the trusted regional bridge between global mining equipment manufacturers and the fast-growing exploration sectors across the Middle East and Africa.'
   };
@@ -106,7 +106,7 @@ export default function Home({ onNavigate }: HomeProps) {
               className="inline-flex items-center space-x-2 bg-white/10 border border-white/15 px-4 py-2 text-xs font-semibold tracking-widest uppercase text-[#B8A99A]"
             >
               <span className="w-2 h-2 rounded-full bg-[#B8A99A] animate-pulse" />
-              <span>Dubai, UAE HQ • Serving MEA Operations</span>
+              <span>Port Sudan, Sudan • Serving MEA Operations</span>
             </motion.div>
 
             <motion.div

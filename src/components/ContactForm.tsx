@@ -95,7 +95,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   <h4 className="font-display font-bold text-xs tracking-wider text-[#B8A99A] uppercase">
                     HEADQUARTERS
                   </h4>
-                  <p className="text-white text-sm mt-0.5 font-medium">Dubai, United Arab Emirates</p>
+                  <p className="text-white text-sm mt-0.5 font-medium">Sudan - Port Sudan - Aljamaa St</p>
                 </div>
               </div>
 
@@ -107,7 +107,8 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   <h4 className="font-display font-bold text-xs tracking-wider text-[#B8A99A] uppercase">
                     PHONE
                   </h4>
-                  <p className="text-white text-sm mt-0.5 font-medium">+971 XX XXX XXXX</p>
+                  <a href="tel:+249906069191" className="text-white text-sm hover:text-[#B8A99A] transition-colors mt-0.5 font-medium block"><bdi>+249 9060 691 91</bdi></a>
+                  <a href="tel:+249912846141" className="text-white text-sm hover:text-[#B8A99A] transition-colors mt-0.5 font-medium block"><bdi>+249 9128 461 41</bdi></a>
                 </div>
               </div>
 
@@ -119,8 +120,8 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                   <h4 className="font-display font-bold text-xs tracking-wider text-[#B8A99A] uppercase">
                     EMAIL
                   </h4>
-                  <a href="mailto:info@quartzite-ts.com" className="text-white text-sm hover:text-[#B8A99A] transition-colors mt-0.5 font-medium block">
-                    info@quartzite-ts.com
+                  <a href="mailto:Info@quartzite-ls.com" className="text-white text-sm hover:text-[#B8A99A] transition-colors mt-0.5 font-medium block">
+                    Info@quartzite-ls.com
                   </a>
                 </div>
               </div>
@@ -145,7 +146,7 @@ export default function ContactForm({ preselectedCategoryId }: ContactFormProps)
                       Inquiry Received
                     </h3>
                     <p className="text-[#16243D]/70 text-sm max-w-md mx-auto font-sans">
-                      Thank you! Your quotation request file has been logged into our Dubai procurement queue. A technical sales engineer will contact you at <span className="font-semibold text-[#16243D]">{formData.email}</span> within 24 hours.
+                      Thank you! Your quotation request file has been logged into our sales queue. A technical sales engineer will contact you at <span className="font-semibold text-[#16243D]">{formData.email}</span> within 24 hours.
                     </p>
                   </div>
                   <div className="border-t border-black/5 pt-6 max-w-sm mx-auto text-xs text-black/40">
