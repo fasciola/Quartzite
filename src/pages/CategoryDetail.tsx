@@ -32,11 +32,11 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
   // If no category found, fall back safely
   if (!category) {
     return (
-      <div className="py-32 text-center text-white bg-[#0a0f1d] h-screen flex flex-col items-center justify-center space-y-4">
+      <div className="py-32 text-center text-white bg-[#030D26] h-screen flex flex-col items-center justify-center space-y-4">
         <h2 className="font-display font-medium text-3xl">CATEGORY NOT FOUND</h2>
         <button
           onClick={() => onNavigate('/')}
-          className="bg-[#B8A99A] px-6 py-2.5 rounded font-bold text-[#16243D] text-sm cursor-pointer border-none"
+          className="bg-[#00E5FF] px-6 py-2.5 rounded font-bold text-[#06205A] text-sm cursor-pointer border-none"
         >
           Return to Homepage
         </button>
@@ -108,20 +108,20 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
   };
 
   return (
-    <div id={`category-page-${categoryId}`} className="bg-[#0a0f1d] min-h-screen pt-20 font-sans select-none relative">
+    <div id={`category-page-${categoryId}`} className="bg-[#030D26] min-h-screen pt-20 font-sans select-none relative">
       
       {/* Dynamic Header Frame section with beautiful dark navy banner behind */}
-      <section className="relative bg-[#0a0f1d] text-white py-20 overflow-hidden border-b border-white/5">
+      <section className="relative bg-[#030D26] text-white py-20 overflow-hidden border-b border-white/5">
         {/* low-opacity background image representing technician/lab settings */}
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-15 filter grayscale blur-[1px]" 
           style={{ backgroundImage: `url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200')` }} 
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/90 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#030D26] via-[#030D26]/90 to-transparent" />
         
         <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-4">
           {/* Breadcrumbs: "HOME > [CATEGORY_NAME]" in beige uppercase */}
-          <div className="flex items-center space-x-2 text-xs font-bold tracking-widest text-[#B8A99A]">
+          <div className="flex items-center space-x-2 text-xs font-bold tracking-widest text-[#00E5FF]">
             <button 
               onClick={() => onNavigate('/')} 
               className="hover:underline hover:text-white cursor-pointer transition-colors bg-transparent border-none uppercase font-bold text-xs"
@@ -144,14 +144,14 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
             {/* Counter: horizontal beige line with total shippable count */}
             <div className="flex items-center space-x-4 pt-6 text-xs font-mono tracking-widest text-white/50 uppercase">
               <span className="font-bold">{categoryProducts.length} PRODUCTS AVAILABLE</span>
-              <div className="h-[2px] w-24 bg-[#B8A99A]/50" />
+              <div className="h-[2px] w-24 bg-[#00E5FF]/50" />
             </div>
           </div>
         </div>
       </section>
 
       {/* FILTER BAR - Light Cream / Off-white background */}
-      <section className="bg-[#FAF9F5] border-b border-[#e6e2d8] py-6 sticky top-[68px] z-30 shadow-sm transition-all">
+      <section className="bg-[#F2F8FD] border-b border-[#D3E2F0] py-6 sticky top-[68px] z-30 shadow-sm transition-all">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 font-sans text-gray-800">
           
           {/* Search products wide input */}
@@ -162,7 +162,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products..."
-              className="w-full bg-white border border-[#d6d1c4] focus:border-[#0a0f1d] text-gray-800 rounded-lg pl-10 pr-4 py-2.5 text-sm placeholder:text-gray-400 outline-none transition-colors"
+              className="w-full bg-white border border-[#BFD3E8] focus:border-[#030D26] text-gray-800 rounded-lg pl-10 pr-4 py-2.5 text-sm placeholder:text-gray-400 outline-none transition-colors"
             />
           </div>
 
@@ -175,7 +175,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
               <select
                 value={selectedBrand}
                 onChange={(e) => setSelectedBrand(e.target.value)}
-                className="bg-white border border-[#d6d1c4] text-gray-800 font-sans text-xs font-semibold rounded-lg px-3 py-2 outline-none focus:border-[#0a0f1d] transition-colors cursor-pointer"
+                className="bg-white border border-[#BFD3E8] text-gray-800 font-sans text-xs font-semibold rounded-lg px-3 py-2 outline-none focus:border-[#030D26] transition-colors cursor-pointer"
               >
                 {uniqueBrands.map((brand) => (
                   <option key={brand} value={brand}>{brand}</option>
@@ -189,7 +189,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
                 type="checkbox"
                 checked={inStockOnly}
                 onChange={(e) => setInStockOnly(e.target.checked)}
-                className="w-4.5 h-4.5 accent-[#0a0f1d] cursor-pointer rounded border-[#d6d1c4]"
+                className="w-4.5 h-4.5 accent-[#030D26] cursor-pointer rounded border-[#BFD3E8]"
               />
               <span>In Stock Only</span>
             </label>
@@ -204,12 +204,12 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
       </section>
 
       {/* PRODUCT GRID - Set against light cream background */}
-      <section className="bg-[#FAF9F5] py-16 min-h-[400px]">
+      <section className="bg-[#F2F8FD] py-16 min-h-[400px]">
         <div className="max-w-7xl mx-auto px-6">
           
           {/* Empty search fallback */}
           {filteredProducts.length === 0 ? (
-            <div className="text-center py-20 bg-white border border-[#e6e2d8] rounded-2xl max-w-2xl mx-auto space-y-4">
+            <div className="text-center py-20 bg-white border border-[#D3E2F0] rounded-2xl max-w-2xl mx-auto space-y-4">
               <p className="text-gray-500 text-sm font-semibold">
                 No products found matching the criteria. Please clear your search queries or checkout alternate brands.
               </p>
@@ -219,7 +219,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
                   setSelectedBrand('All Brands');
                   setInStockOnly(false);
                 }}
-                className="bg-[#0a0f1d] text-white px-5 py-2.5 rounded font-display font-semibold text-xs tracking-wider uppercase cursor-pointer hover:bg-[#162a4a] transition-colors border-none"
+                className="bg-[#030D26] text-white px-5 py-2.5 rounded font-display font-semibold text-xs tracking-wider uppercase cursor-pointer hover:bg-[#162a4a] transition-colors border-none"
               >
                 RESET CATALOG FILTERS
               </button>
@@ -229,7 +229,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
               {filteredProducts.map((product) => (
                 <div 
                   key={product.id}
-                  className="bg-white border border-[#e6e2d8] hover:shadow-xl rounded-xl overflow-hidden transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-white border border-[#D3E2F0] hover:shadow-xl rounded-xl overflow-hidden transition-all duration-300 flex flex-col justify-between group"
                 >
                   {/* Image container box */}
                   <div>
@@ -244,7 +244,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
                       
                       {/* Featured tag top-left in dark blue with white text */}
                       {(product.isFeatured || product.id === 'estwing-rock-hammer' || product.id === 'brunton-transit' || product.id === 'belomo-lens') && (
-                        <div className="absolute top-4 left-4 bg-[#0a0f1d] text-white text-[9px] uppercase tracking-widest font-bold px-2.5 py-1.5 rounded shadow-sm z-10">
+                        <div className="absolute top-4 left-4 bg-[#030D26] text-white text-[9px] uppercase tracking-widest font-bold px-2.5 py-1.5 rounded shadow-sm z-10">
                           FEATURED
                         </div>
                       )}
@@ -254,13 +254,13 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
                     <div className="p-6 space-y-3.5">
                       
                       {/* Brand Label */}
-                      <div className="flex items-center space-x-1 uppercase text-[10px] font-mono font-bold text-[#B8A99A]">
+                      <div className="flex items-center space-x-1 uppercase text-[10px] font-mono font-bold text-[#0B6BD6]">
                         <Compass className="w-3.5 h-3.5" />
                         <span>{product.brand}</span>
                       </div>
 
                       {/* Product Name */}
-                      <h3 className="font-display font-semibold text-[#0a0f1d] text-lg lg:text-xl tracking-tight leading-snug">
+                      <h3 className="font-display font-semibold text-[#030D26] text-lg lg:text-xl tracking-tight leading-snug">
                         {product.name}
                       </h3>
 
@@ -315,7 +315,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
                     {/* Action Button: Navy blue full width */}
                     <button
                       onClick={() => handleAddToEnquiry(product.name)}
-                      className="w-full mt-4 bg-[#0a0f1d] hover:bg-[#1f2d4e] active:bg-black text-white py-3.5 px-4 font-sans font-bold text-xs tracking-widest uppercase rounded-lg transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 shadow-sm border-none"
+                      className="w-full mt-4 bg-[#030D26] hover:bg-[#1f2d4e] active:bg-black text-white py-3.5 px-4 font-sans font-bold text-xs tracking-widest uppercase rounded-lg transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 shadow-sm border-none"
                     >
                       <span>ADD TO ENQUIRY</span>
                       <span className="opacity-60 text-xs tracking-normal font-sans ml-1 shrink-0">&gt;</span>
@@ -329,13 +329,13 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
           )}
 
           {/* Verification Warranty Assurance Banner */}
-          <div className="bg-white border border-[#e6e2d8] p-8 rounded-xl mt-16 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+          <div className="bg-white border border-[#D3E2F0] p-8 rounded-xl mt-16 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
             <div className="flex items-center space-x-4">
               <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg shrink-0 border border-emerald-100/50">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <p className="font-display font-semibold text-sm text-[#0a0f1d] uppercase tracking-wider">
+                <p className="font-display font-semibold text-sm text-[#030D26] uppercase tracking-wider">
                   AUTHENTIC DIRECT SUPPLIER WARRANTY
                 </p>
                 <p className="text-xs text-gray-500 mt-1 max-w-2xl font-sans leading-relaxed">
@@ -346,7 +346,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
             
             <button 
               onClick={handleCheckoutEnquiry}
-              className="bg-[#0a0f1d] hover:bg-[#1a2d4b] text-white text-xs font-sans font-bold transition-all uppercase px-6 py-3.5 rounded-lg cursor-pointer whitespace-nowrap tracking-wider shadow border-none"
+              className="bg-[#030D26] hover:bg-[#1a2d4b] text-white text-xs font-sans font-bold transition-all uppercase px-6 py-3.5 rounded-lg cursor-pointer whitespace-nowrap tracking-wider shadow border-none"
             >
               INQUIRE DIRECTLY
             </button>
@@ -367,7 +367,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
 
       {/* FLOATING SUCCESS TOAST & ENQUIRY STATUS BAR */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#0a0f1d] border border-[#B8A99A]/40 text-white rounded-xl shadow-2xl px-5 py-4 max-w-md animate-fade-in flex items-center justify-between gap-4">
+        <div className="fixed bottom-6 right-6 z-50 bg-[#030D26] border border-[#00E5FF]/40 text-white rounded-xl shadow-2xl px-5 py-4 max-w-md animate-fade-in flex items-center justify-between gap-4">
           <div className="flex items-center space-x-3 text-xs">
             <div className="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg">
               <Check className="w-4 h-4" />
@@ -385,11 +385,11 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
 
       {/* Floating Inquiry Basket summary when 1 or more items are selected */}
       {basket.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#0a0f1d] text-white border-t border-[#B8A99A]/30 py-4 px-6 shadow-2xl animate-slide-up flex flex-col sm:flex-row items-center justify-between gap-4 font-sans">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#030D26] text-white border-t border-[#00E5FF]/30 py-4 px-6 shadow-2xl animate-slide-up flex flex-col sm:flex-row items-center justify-between gap-4 font-sans">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-[#B8A99A]/15 text-[#B8A99A] rounded-lg relative">
+            <div className="p-2 bg-[#00E5FF]/15 text-[#00E5FF] rounded-lg relative">
               <ShoppingBag className="w-5 h-5" />
-              <span className="absolute -top-1.5 -right-1.5 bg-[#B8A99A] text-[#0a0f1d] text-[10px] rounded-full w-4.5 h-4.5 flex items-center justify-center font-bold">
+              <span className="absolute -top-1.5 -right-1.5 bg-[#00E5FF] text-[#030D26] text-[10px] rounded-full w-4.5 h-4.5 flex items-center justify-center font-bold">
                 {basket.length}
               </span>
             </div>
@@ -412,7 +412,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
             </button>
             <button
               onClick={handleCheckoutEnquiry}
-              className="bg-[#B8A99A] hover:bg-[#a69687] text-[#0a1424] text-xs font-sans font-extrabold tracking-widest px-5 py-2.5 rounded-lg transition-all uppercase cursor-pointer flex items-center space-x-2 border-none"
+              className="bg-[#00E5FF] hover:bg-[#00C4DB] text-[#030D26] text-xs font-sans font-extrabold tracking-widest px-5 py-2.5 rounded-lg transition-all uppercase cursor-pointer flex items-center space-x-2 border-none"
             >
               <span>PROCEED TO ENQUIRY FORM</span>
               <ArrowRight className="w-4 h-4" />
