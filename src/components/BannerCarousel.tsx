@@ -118,13 +118,13 @@ export default function BannerCarousel({ onRequestQuote }: BannerCarouselProps) 
   };
 
   const controlClass =
-    'inline-flex items-center justify-center rounded-full bg-[#030D26]/70 text-white border border-white/25 backdrop-blur-sm hover:bg-[#030D26] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] transition-colors cursor-pointer';
+    'inline-flex items-center justify-center rounded-full bg-[#23282F]/70 text-white border border-white/25 backdrop-blur-sm hover:bg-[#23282F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FEA183] transition-colors cursor-pointer';
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Quartzite promotions"
-      className="bg-[#030D26] pt-[72px] md:pt-[84px]"
+      className="bg-[#23282F] pt-[72px] md:pt-[84px]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -176,7 +176,7 @@ export default function BannerCarousel({ onRequestQuote }: BannerCarouselProps) 
                 <a
                   href="#contact"
                   aria-label={`Request a quotation: ${slide.alt.split('.')[0]}`}
-                  className="absolute inset-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#00E5FF]"
+                  className="absolute inset-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#FEA183]"
                   onClick={(event) => {
                     event.preventDefault();
                     onRequestQuote(slide.categoryId);
@@ -226,8 +226,8 @@ export default function BannerCarousel({ onRequestQuote }: BannerCarouselProps) 
                 className="group w-6 h-6 inline-flex items-center justify-center focus:outline-none cursor-pointer"
               >
                 <span
-                  className={`block h-2 rounded-full transition-all group-focus-visible:ring-2 group-focus-visible:ring-[#00E5FF] ${
-                    index === active ? 'w-6 bg-[#00E5FF]' : 'w-2 bg-white/35 group-hover:bg-white/60'
+                  className={`block h-2 rounded-full transition-all group-focus-visible:ring-2 group-focus-visible:ring-[#FEA183] ${
+                    index === active ? 'w-6 bg-[#FEA183]' : 'w-2 bg-white/35 group-hover:bg-white/60'
                   }`}
                 />
               </button>
