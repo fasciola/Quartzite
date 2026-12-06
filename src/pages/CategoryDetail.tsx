@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Compass, ArrowLeft, ArrowRight, ShieldCheck, Search, Check, ShoppingBag, X } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data';
+import { MAX_ITEMS, requestList, useRequestList } from '../lib/requestList';
 
 interface CategoryDetailProps {
   categoryId: string;
@@ -18,7 +19,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
   const [inStockOnly, setInStockOnly] = useState(true);
   
   // Basket & Notifications
-  const [basket, setBasket] = useState<string[]>([]);
+  const basket = useRequestList();
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Scroll to top on category mount/change
@@ -63,35 +64,23 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
     return matchesSearch && matchesBrand && matchesInStock;
   });
 
-  // Handle adding an item to quotation enquiry
-  const handleAddToEnquiry = (productName: string) => {
-    if (!basket.includes(productName)) {
-      setBasket(prev => [...prev, productName]);
+  // Add a product to (or take it off) the persistent quotation request list
+  const handleToggleEnquiry = (product: (typeof PRODUCTS)[number]) => {
+    if (basket.some(item => item.id === product.id)) {
+      requestList.remove(product.id);
+      setToastMessage(`"${product.name.toUpperCase()}" removed from your request.`);
+    } else if (basket.length >= MAX_ITEMS) {
+      setToastMessage(`Your request list is full (${MAX_ITEMS} items). Send this request first, then start another.`);
+    } else {
+      requestList.add({
+        id: product.id,
+        name: product.name,
+        brand: product.brand,
+        sku: product.specifications.find(spec => spec.startsWith('SKU:')),
+      });
+      setToastMessage(`"${product.name.toUpperCase()}" added to your quote request.`);
     }
-    
-    // Broadcast message to user
-    setToastMessage(`"${productName.toUpperCase()}" added to your quote enquiry request.`);
-    
-    // Auto-prefill the central form message when scrolling down
-    const contactMessageInput = document.getElementById('message') as HTMLTextAreaElement | null;
-    if (contactMessageInput) {
-      const currentText = contactMessageInput.value;
-      
-      if (!currentText.includes(productName)) {
-        contactMessageInput.value = currentText 
-          ? `${currentText}\n- ${productName}`
-          : `I am interested in: \n- ${productName}`;
-        
-        // Dispatch custom change event so React form state updates
-        const event = new Event('input', { bubbles: true });
-        contactMessageInput.dispatchEvent(event);
-      }
-    }
-
-    // Dismiss toast after delay
-    setTimeout(() => {
-      setToastMessage(null);
-    }, 4000);
+    setTimeout(() => setToastMessage(null), 4000);
   };
 
   // Triggers immediate scrolling down to contact form and passes selection
@@ -314,11 +303,21 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
 
                     {/* Action Button: Navy blue full width */}
                     <button
-                      onClick={() => handleAddToEnquiry(product.name)}
+                      onClick={() => handleToggleEnquiry(product)}
+                      aria-pressed={basket.some(item => item.id === product.id)}
                       className="w-full mt-4 bg-[#23282F] hover:bg-[#333A43] active:bg-black text-white py-3.5 px-4 font-sans font-bold text-xs tracking-widest uppercase rounded-lg transition-all duration-200 cursor-pointer flex items-center justify-center space-x-2 shadow-sm border-none"
                     >
-                      <span>ADD TO ENQUIRY</span>
-                      <span className="opacity-60 text-xs tracking-normal font-sans ml-1 shrink-0">&gt;</span>
+                      {basket.some(item => item.id === product.id) ? (
+                        <>
+                          <Check className="w-4 h-4" />
+                          <span>ADDED TO REQUEST</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>ADD TO REQUEST</span>
+                          <span className="opacity-60 text-xs tracking-normal font-sans ml-1 shrink-0">&gt;</span>
+                        </>
+                      )}
                     </button>
 
                   </div>
@@ -395,17 +394,17 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
             </div>
             <div>
               <p className="font-display font-semibold text-xs uppercase tracking-wide">
-                Enquiry Basket: {basket.length} item(s) selected
+                Quote request: {basket.length} item(s) selected
               </p>
               <p className="text-[11px] text-white/60 line-clamp-1 mt-0.5">
-                {basket.join(', ')}
+                {basket.map(item => item.name).join(', ')}
               </p>
             </div>
           </div>
           
           <div className="flex items-center space-x-4">
             <button
-              onClick={() => setBasket([])}
+              onClick={() => requestList.clear()}
               className="text-white/40 hover:text-white text-xs tracking-widest bg-transparent border-none cursor-pointer font-bold uppercase"
             >
               CLEAR ALL
@@ -414,7 +413,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
               onClick={handleCheckoutEnquiry}
               className="bg-[#FEA183] hover:bg-[#F58B6A] text-[#23282F] text-xs font-sans font-extrabold tracking-widest px-5 py-2.5 rounded-lg transition-all uppercase cursor-pointer flex items-center space-x-2 border-none"
             >
-              <span>PROCEED TO ENQUIRY FORM</span>
+              <span>REVIEW &amp; SEND REQUEST</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
