@@ -26,9 +26,10 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
   };
 
   const menuItems = [
-    { label: 'LABORATORY SUPPLIES', target: '/categories/laboratory-supplies' },
-    { label: 'PPE', target: '/categories/ppe' },
-    { label: 'FIELD CLOTHES', target: '/categories/field-clothes' },
+    { label: 'WORKWEAR & PPE', target: '/categories/workwear-hi-vis' },
+    { label: 'SAFETY FOOTWEAR', target: '/categories/safety-footwear' },
+    { label: 'GEOLOGY & FIELD TOOLS', target: '/categories/geology-field-tools' },
+    { label: 'NAVIGATION & SURVEY', target: '/categories/navigation-survey' },
   ];
 
   return (
