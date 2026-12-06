@@ -23,11 +23,11 @@ export default function Footer({ onNavigate }: FooterProps) {
     if (activeModal === 'terms') {
       return (
         <div className="space-y-4">
-          <p>Welcome to Quartzite Trading Services LLC. By requesting quotation metrics or purchasing instrumentation systems through our Dubai facilities, you consent to our business terms and conditions as stipulated below:</p>
+          <p>Welcome to Quartzite Trading Services LLC. By requesting quotation metrics or purchasing instrumentation systems through Quartzite, you consent to our business terms and conditions as stipulated below:</p>
           <ul className="list-disc pl-5 space-y-2 text-white/80">
             <li><strong>Official Quotes:</strong> All requested pricing is provided in PDF format valid for up to 30 calendar days from the date of issue.</li>
             <li><strong>Warranty Protection:</strong> All supplies are genuine authorized OEM imports covered under manufacturer global warranties.</li>
-            <li><strong>Jurisdiction:</strong> Disputes involving procurement contracts are governed under the active legal jurisdiction of Dubai, United Arab Emirates (UAE).</li>
+            <li><strong>Jurisdiction:</strong> Disputes involving procurement contracts are governed under the applicable laws of the Republic of Sudan.</li>
           </ul>
         </div>
       );
@@ -47,9 +47,9 @@ export default function Footer({ onNavigate }: FooterProps) {
     if (activeModal === 'shipping') {
       return (
         <div className="space-y-4">
-          <p>Through our central hub coordinates in the United Arab Emirates, Quartzite Trading Services LLC operates rapid-deployment heavy marine and air logistics paths across the Middle East and Africa (MEA):</p>
+          <p>From our base in Port Sudan, Quartzite Trading Services LLC arranges marine, air and road logistics across Sudan and the wider Middle East and Africa (MEA) region:</p>
           <ul className="list-disc pl-5 space-y-2 text-white/80">
-            <li><strong>Port Authorities:</strong> Active direct shipments dispatched from Dubai Ports (Jebel Ali Free Zone and Port Rashid) to core MEA logistics keys.</li>
+            <li><strong>Port Authorities:</strong> Shipments are received and cleared through Port Sudan and forwarded to your site.</li>
             <li><strong>Custom Clearance Docs:</strong> Complete certificates of origin, certified weight clearances, and dangerous goods declarations are managed in-house.</li>
             <li><strong>Hazmat Guarding:</strong> Delicate tools, high-capacity batteries, and explosive-safe exploration gear are fully secured for shipping compliance.</li>
           </ul>
@@ -60,33 +60,33 @@ export default function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#0a0f1d] text-white border-t border-white/10 font-sans relative">
+    <footer className="bg-[#030D26] text-white border-t border-white/10 font-sans relative">
       {/* Upper Footer Area */}
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
         
         {/* Column 1: Brand Info */}
         <div className="md:col-span-5 space-y-6">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-[#B8A99A]/10 rounded">
-              <Compass className="w-5 h-5 text-[#B8A99A]" />
+            <div className="p-2 bg-[#00E5FF]/10 rounded">
+              <Compass className="w-5 h-5 text-[#00E5FF]" />
             </div>
             <span className="font-display font-bold tracking-wider text-lg">QUARTZITE TS</span>
           </div>
           <p className="text-white/60 text-sm leading-relaxed max-w-sm">
-            Premium geological instruments, mining tools, and PPE for extreme conditions. Based in Dubai, serving the Middle East and Africa.
+            Premium geological instruments, mining tools, and PPE for extreme conditions. Based in Port Sudan, Sudan, serving the Middle East and Africa.
           </p>
         </div>
 
         {/* Column 2: Quick Links */}
         <div className="md:col-span-3 space-y-4">
-          <h4 className="font-display font-semibold text-[#B8A99A] tracking-wider text-xs uppercase">
+          <h4 className="font-display font-semibold text-[#00E5FF] tracking-wider text-xs uppercase">
             QUICK LINKS
           </h4>
           <ul className="space-y-2 text-sm">
             <li>
               <button
                 onClick={() => handleQuickLink('#about')}
-                className="text-white/60 hover:text-[#B8A99A] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 About Us
               </button>
@@ -94,7 +94,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button
                 onClick={() => handleQuickLink('#categories')}
-                className="text-white/60 hover:text-[#B8A99A] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Products
               </button>
@@ -102,7 +102,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button
                 onClick={() => handleQuickLink('#brands')}
-                className="text-white/60 hover:text-[#B8A99A] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Brands
               </button>
@@ -110,7 +110,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button
                 onClick={() => handleQuickLink('#contact')}
-                className="text-white/60 hover:text-[#B8A99A] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Contact
               </button>
@@ -120,14 +120,14 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         {/* Column 3: Legal */}
         <div className="md:col-span-4 space-y-4">
-          <h4 className="font-display font-semibold text-[#B8A99A] tracking-wider text-xs uppercase">
+          <h4 className="font-display font-semibold text-[#00E5FF] tracking-wider text-xs uppercase">
             LEGAL
           </h4>
           <ul className="space-y-2 text-sm">
             <li>
               <button 
                 onClick={() => setActiveModal('terms')} 
-                className="text-white/60 hover:text-[#B8A99A] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Terms & Conditions
               </button>
@@ -135,7 +135,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button 
                 onClick={() => setActiveModal('privacy')} 
-                className="text-white/60 hover:text-[#B8A99A] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Privacy Policy
               </button>
@@ -143,7 +143,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <li>
               <button 
                 onClick={() => setActiveModal('shipping')} 
-                className="text-white/60 hover:text-[#B8A99A] transition-colors cursor-pointer text-left focus:outline-none"
+                className="text-white/60 hover:text-[#00E5FF] transition-colors cursor-pointer text-left focus:outline-none"
               >
                 Shipping Policy
               </button>
@@ -165,7 +165,7 @@ export default function Footer({ onNavigate }: FooterProps) {
       {/* Modern High-End Dark Modal Overlay for Legal Info inside iFrame */}
       {activeModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md animate-fade-in px-4">
-          <div className="bg-[#16243D] border border-white/15 max-w-lg w-full rounded-2xl p-6 md:p-8 relative shadow-2xl space-y-6">
+          <div className="bg-[#06205A] border border-white/15 max-w-lg w-full rounded-2xl p-6 md:p-8 relative shadow-2xl space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h3 className="font-display font-semibold text-lg text-white uppercase tracking-wide">
                 {getModalTitle()}
@@ -183,7 +183,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <div className="pt-4 border-t border-white/10 text-right">
               <button 
                 onClick={() => setActiveModal(null)}
-                className="bg-[#B8A99A] hover:bg-[#a69687] text-[#16243D] text-xs font-display font-medium py-2.5 px-6 rounded uppercase cursor-pointer transition-colors"
+                className="bg-[#00E5FF] hover:bg-[#00C4DB] text-[#06205A] text-xs font-display font-medium py-2.5 px-6 rounded uppercase cursor-pointer transition-colors"
               >
                 CLOSE WINDOW
               </button>

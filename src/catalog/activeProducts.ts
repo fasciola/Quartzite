@@ -1,22 +1,8 @@
 import { Product } from '../types';
 import { CATEGORIES } from './categories';
-import { WORKWEAR_PRODUCTS } from './workwear';
-import { SAFETY_FOOTWEAR_PRODUCTS } from './safetyFootwear';
-import { HEAD_PROTECTION_PRODUCTS } from './headProtection';
-import { NAVIGATION_SURVEY_PRODUCTS } from './navigationSurvey';
-import { GEOLOGY_FIELD_TOOL_PRODUCTS } from './geologyFieldTools';
-import { MAGNIFICATION_PRODUCTS } from './magnificationInspection';
-import { BAGS_OUTDOOR_PRODUCTS } from './bagsOutdoor';
+import { ORDERS_CATALOG_PRODUCTS } from './ordersCatalog';
 
-const ACTIVE_CATALOG_PRODUCTS = [
-  ...WORKWEAR_PRODUCTS,
-  ...SAFETY_FOOTWEAR_PRODUCTS,
-  ...HEAD_PROTECTION_PRODUCTS,
-  ...NAVIGATION_SURVEY_PRODUCTS,
-  ...GEOLOGY_FIELD_TOOL_PRODUCTS,
-  ...MAGNIFICATION_PRODUCTS,
-  ...BAGS_OUTDOOR_PRODUCTS
-];
+const ACTIVE_CATALOG_PRODUCTS = ORDERS_CATALOG_PRODUCTS;
 
 const CATEGORY_LABELS = new Map(CATEGORIES.map((category) => [category.id, category.name]));
 

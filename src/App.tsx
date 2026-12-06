@@ -67,7 +67,7 @@ export default function App() {
   const activeCategoryId = getActiveCategoryId();
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white flex flex-col justify-between selection:bg-[#B8A99A]/30 selection:text-white">
+    <div className="min-h-screen bg-[#020918] text-white flex flex-col justify-between selection:bg-[#00E5FF]/30 selection:text-white">
       
       {/* Absolute top custom nav bar */}
       <Navbar currentPath={currentPath} onNavigate={navigate} />
@@ -81,7 +81,7 @@ export default function App() {
             onRequestQuote={handleRequestQuote} 
           />
         ) : (
-          <Home onNavigate={navigate} />
+          <Home onNavigate={navigate} onRequestQuote={handleRequestQuote} />
         )}
 
         {/* Core Global Interactive contact form displayed globally at bottom of pages */}
