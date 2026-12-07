@@ -226,7 +226,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
                       <img 
                         src={product.imageUrl} 
                         alt={product.name} 
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="w-full h-full object-contain p-4"
                         loading="lazy"
                         referrerPolicy="no-referrer"
                       />
