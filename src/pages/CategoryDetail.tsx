@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Compass, ArrowLeft, ArrowRight, ShieldCheck, Search, Check, ShoppingBag, X } from 'lucide-react';
-import { CATEGORIES, PRODUCTS } from '../data';
+import { CATEGORIES, useProducts } from '../data';
+import type { Product } from '../types';
 import { MAX_ITEMS, requestList, useRequestList } from '../lib/requestList';
 
 interface CategoryDetailProps {
@@ -16,9 +17,9 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
   // Interactive Filter options
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('All Brands');
-  const [inStockOnly, setInStockOnly] = useState(true);
   
   // Basket & Notifications
+  const products = useProducts();
   const basket = useRequestList();
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -46,7 +47,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
   }
 
   // Filter products matching this category
-  const categoryProducts = PRODUCTS.filter(prod => prod.category === categoryId);
+  const categoryProducts = products.filter(prod => prod.category === categoryId);
 
   // Dynamically compile a list of unique brands for filters
   const uniqueBrands = ['All Brands', ...Array.from(new Set(categoryProducts.map(p => p.brand).filter(Boolean)))];
@@ -59,13 +60,12 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
       product.description.toLowerCase().includes(searchQuery.toLowerCase());
     
     const matchesBrand = selectedBrand === 'All Brands' || product.brand === selectedBrand;
-    const matchesInStock = !inStockOnly || product.inStock !== false;
 
-    return matchesSearch && matchesBrand && matchesInStock;
+    return matchesSearch && matchesBrand;
   });
 
   // Add a product to (or take it off) the persistent quotation request list
-  const handleToggleEnquiry = (product: (typeof PRODUCTS)[number]) => {
+  const handleToggleEnquiry = (product: Product) => {
     if (basket.some(item => item.id === product.id)) {
       requestList.remove(product.id);
       setToastMessage(`"${product.name.toUpperCase()}" removed from your request.`);
@@ -132,7 +132,7 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
 
             {/* Counter: horizontal beige line with total shippable count */}
             <div className="flex items-center space-x-4 pt-6 text-xs font-mono tracking-widest text-white/50 uppercase">
-              <span className="font-bold">{categoryProducts.length} PRODUCTS AVAILABLE</span>
+              <span className="font-bold">{categoryProducts.length} PRODUCTS</span>
               <div className="h-[2px] w-24 bg-[#FEA183]/50" />
             </div>
           </div>
@@ -172,17 +172,6 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
               </select>
             </div>
 
-            {/* In Stock checkbox (default checked) */}
-            <label className="flex items-center space-x-2.5 cursor-pointer select-none text-xs font-bold uppercase tracking-wider text-gray-600 font-sans">
-              <input
-                type="checkbox"
-                checked={inStockOnly}
-                onChange={(e) => setInStockOnly(e.target.checked)}
-                className="w-4.5 h-4.5 accent-[#23282F] cursor-pointer rounded border-[#C9CFD6]"
-              />
-              <span>In Stock Only</span>
-            </label>
-
             {/* Indicator tally */}
             <div className="text-xs font-mono font-bold text-gray-400 border-l border-gray-200 pl-4 uppercase">
               {filteredProducts.length} PRODUCTS MATCHED
@@ -206,7 +195,6 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
                 onClick={() => {
                   setSearchQuery('');
                   setSelectedBrand('All Brands');
-                  setInStockOnly(false);
                 }}
                 className="bg-[#23282F] text-white px-5 py-2.5 rounded font-display font-semibold text-xs tracking-wider uppercase cursor-pointer hover:bg-[#333A43] transition-colors border-none"
               >
@@ -287,18 +275,9 @@ export default function CategoryDetail({ categoryId, onNavigate, onRequestQuote 
                   {/* Card bottom tray */}
                   <div className="px-6 pb-6 pt-2 select-none">
                     
-                    {/* Stock status row */}
+                    {/* Availability row: the website has no stock figures, so it makes no stock claim */}
                     <div className="flex items-center pb-4 font-sans border-b border-gray-50">
-                      {product.inStock !== false ? (
-                        <div className="flex items-center space-x-1.5 text-emerald-600 font-semibold text-xs uppercase tracking-wide">
-                          <Check className="w-4 h-4 shrink-0" />
-                          <span>IN STOCK</span>
-                        </div>
-                      ) : (
-                        <div className="flex items-center space-x-1.5 text-amber-600 font-semibold text-xs uppercase tracking-wide">
-                          <span>DIRECT INQUIRY</span>
-                        </div>
-                      )}
+                      <span className="text-[#5B6470] font-semibold text-xs uppercase tracking-wide">Availability on request</span>
                     </div>
 
                     {/* Action Button: Navy blue full width */}

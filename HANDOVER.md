@@ -16,7 +16,7 @@ This document is a machine-readable developer manual and handover guide designed
     *   `#FAF9F5`: Light Sand/Cream/Off-White (Product catalog sections background)
     *   `#B8A99A`: Sand/Biege accent (Primary action points, highlight icons, headings)
     *   `#ffffff`: Pure White cards & text
-    *   `#059669` / `#10b981`: Emerald Green (In Stock indicators)
+    *   `#059669` / `#10b981`: Emerald Green (confirmation icons)
 
 ---
 
@@ -68,7 +68,9 @@ export interface Category {
 
 ## 📦 How to Manage the Product Catalog
 
-All products live under `PRODUCTS` inside `src/data.ts`.
+The website loads its products from Quartzite Orders (**Manage Products**: active, not archived, with a photo) through
+`get_public_catalog_rpc`. `src/catalog/ordersCatalog.ts` is the saved copy shown until that answer arrives, or if it fails.
+The website never shows stock.
 
 ### 1. The Product Type (`src/types.ts`):
 ```typescript
@@ -83,11 +85,10 @@ export interface Product {
   features: string[];       // 2-3 core benefit bullet points
   price?: number;           // Commercial price in USD (defaults to direct quote logic if omitted)
   isFeatured?: boolean;     // Places a "FEATURED" tag on top-left of the card
-  inStock?: boolean;        // Boolean. Omitted or true indicates IN STOCK; false triggers direct inquiry
 }
 ```
 
-### 2. Adding a New Product (Example):
+### 2. Product entry example (add real products in Quartzite Orders, not here):
 ```typescript
 {
   id: 'safety-vest-deluxe',
@@ -106,8 +107,7 @@ export interface Product {
     'Heavy-duty non-slip zippers guarantee quick action extraction'
   ],
   price: 15,
-  isFeatured: false,
-  inStock: true
+  isFeatured: false
 }
 ```
 

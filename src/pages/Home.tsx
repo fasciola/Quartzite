@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Key, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight, Check, Pause, Play } from 'lucide-react';
-import { CATEGORIES, FEATURE_CARDS, PRODUCTS, TRUSTED_BRANDS } from '../data';
+import { CATEGORIES, FEATURE_CARDS, TRUSTED_BRANDS, useProducts } from '../data';
+import type { Product } from '../types';
 
 interface HomeProps {
   onNavigate: (path: string) => void;
@@ -145,12 +146,13 @@ export default function Home({ onNavigate, onRequestQuote }: HomeProps) {
   }, [slide, paused, hovering, reduceMotion]);
 
   // One real catalogue product per category, so the cards show actual product photographs
+  const products = useProducts();
   const featured = useMemo(
     () =>
-      CATEGORIES.map((category) => PRODUCTS.find((product) => product.category === category.id && product.inStock !== false && product.imageUrl))
-        .filter((product): product is (typeof PRODUCTS)[number] => Boolean(product))
+      CATEGORIES.map((category) => products.find((product) => product.category === category.id && product.imageUrl))
+        .filter((product): product is Product => Boolean(product))
         .slice(0, 8),
-    [],
+    [products],
   );
   const moreCategories = CATEGORIES.filter((category) => MORE_CATEGORY_IDS.includes(category.id));
   const active = HERO_SLIDES[slide];

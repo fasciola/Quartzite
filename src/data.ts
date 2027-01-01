@@ -1,7 +1,7 @@
 import { FeatureCard } from './types';
 
 export { CATEGORIES } from './catalog/categories';
-export { PRODUCTS } from './catalog/activeProducts';
+export { useProducts } from './catalog/activeProducts';
 
 export const FEATURE_CARDS: FeatureCard[] = [
   {
