@@ -115,6 +115,11 @@ export default function Footer({ onNavigate }: FooterProps) {
                 Contact
               </button>
             </li>
+            <li>
+              <a href="https://quartzite-orders.online/portal" className="text-white/60 hover:text-[#FEA183] transition-colors">
+                Customer portal
+              </a>
+            </li>
           </ul>
         </div>
 

@@ -68,9 +68,10 @@ export interface Category {
 
 ## 📦 How to Manage the Product Catalog
 
-The website loads its products from Quartzite Orders (**Manage Products**: active, not archived, with a photo) through
-`get_public_catalog_rpc`. `src/catalog/ordersCatalog.ts` is the saved copy shown until that answer arrives, or if it fails.
-The website never shows stock.
+The website loads active, non-archived products with HTTPS photos from Quartzite Orders through `get_public_catalog_rpc`.
+Unmapped products appear under Other Products. Safety Shirts and Safety Trousers appear under Workwear & Hi-Vis.
+If loading fails, visitors can retry or request a quote through the contact form. The saved data supplies brand labels only.
+An empty response displays an empty catalog. Product cards say Availability on request. The footer links to the customer portal.
 
 ### 1. The Product Type (`src/types.ts`):
 ```typescript

@@ -1,21 +1,16 @@
 import { useSyncExternalStore } from 'react';
 import { Product } from '../types';
-import { CATEGORIES } from './categories';
+import { CATEGORIES, OTHER_PRODUCTS_CATEGORY_ID } from './categories';
 import { ORDERS_CATALOG_PRODUCTS } from './ordersCatalog';
 import type { CatalogProductSeed } from './types';
 
-/**
- * The product list shown on the website.
- *
- * It starts with the saved copy in ordersCatalog.ts and is replaced by the current list from
- * Quartzite Orders (Manage Products: active, not archived, with a photo) as soon as that arrives.
- * If the system cannot be reached, visitors keep seeing the saved copy.
- * Stock is deliberately not shown: the website has no stock figures.
- */
-
+// Quartzite Orders supplies the active, photographed catalog. The saved data is
+// used for brand labels only, so retired products cannot return during an outage.
 const CATEGORY_LABELS = new Map(CATEGORIES.map((category) => [category.id, category.name]));
 const CATEGORY_IDS = new Map(CATEGORIES.map((category) => [category.name.toLowerCase(), category.id]));
-const SAVED_BY_ID = new Map(ORDERS_CATALOG_PRODUCTS.map((product) => [product.id, product]));
+CATEGORY_IDS.set('safety shirts', 'workwear-hi-vis');
+CATEGORY_IDS.set('safety trousers', 'workwear-hi-vis');
+const SAVED_BRANDS = new Map(ORDERS_CATALOG_PRODUCTS.map(({ id, brand }) => [id, brand]));
 /** Longest first, so "ROBUST WORKWEAR" is tried before shorter names. */
 const KNOWN_BRANDS = Array.from(new Set(ORDERS_CATALOG_PRODUCTS.map((product) => product.brand)))
   .filter((brand) => brand !== 'QUARTZITE')
@@ -48,9 +43,8 @@ export function fromLiveCatalog(rows: unknown): Product[] {
     const id = text(row?.id);
     const name = text(row?.name);
     const imageUrl = text(row?.image_url);
-    const saved = SAVED_BY_ID.get(id);
-    const category = CATEGORY_IDS.get(text(row?.category).toLowerCase()) ?? saved?.category;
-    if (!id || !name || !category || !imageUrl.startsWith('https://')) return [];
+    const category = CATEGORY_IDS.get(text(row?.category).toLowerCase()) ?? OTHER_PRODUCTS_CATEGORY_ID;
+    if (!id || !name || !imageUrl.startsWith('https://')) return [];
     const upperName = name.toUpperCase();
     return [
       toProduct({
@@ -58,7 +52,7 @@ export function fromLiveCatalog(rows: unknown): Product[] {
         sku: text(row?.sku),
         name,
         category,
-        brand: saved?.brand ?? KNOWN_BRANDS.find((brand) => upperName.includes(brand)) ?? 'QUARTZITE',
+        brand: SAVED_BRANDS.get(id) ?? KNOWN_BRANDS.find((brand) => upperName.includes(brand)) ?? 'QUARTZITE',
         description: text(row?.description) || name,
         imageUrl,
       }),
@@ -66,41 +60,58 @@ export function fromLiveCatalog(rows: unknown): Product[] {
   });
 }
 
-let products: Product[] = ORDERS_CATALOG_PRODUCTS.map(toProduct);
+type Catalog = {
+  status: 'loading' | 'ready' | 'unavailable';
+  products: Product[];
+};
+
+let catalog: Catalog = { status: 'loading', products: [] };
 let requested = false;
 const listeners = new Set<() => void>();
 
-async function loadLiveCatalog() {
+function publish(next: Catalog) {
+  catalog = next;
+  listeners.forEach((listener) => listener());
+}
+
+export async function refreshCatalog() {
+  if (requested && catalog.status === 'loading') return;
+  requested = true;
+  publish({ status: 'loading', products: [] });
   const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, '');
   const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
-  if (!url || !key) return;
   try {
-    const response = await fetch(`${url}/rest/v1/rpc/get_public_catalog_rpc`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
-      body: '{}',
-    });
-    if (!response.ok) return;
-    const live = fromLiveCatalog(await response.json());
-    if (!live.length) return;
-    products = live;
-    listeners.forEach((listener) => listener());
+    if (!url || !key) throw new Error('Catalog is unavailable');
+    const products: Product[] = [];
+    const pageSize = 200;
+    for (let offset = 0; ; offset += pageSize) {
+      const params = new URLSearchParams({ order: 'name.asc,id.asc', limit: String(pageSize), offset: String(offset) });
+      const response = await fetch(`${url}/rest/v1/rpc/get_public_catalog_rpc?${params}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: key },
+        body: '{}',
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) throw new Error('Catalog request failed');
+      const rows: unknown = await response.json();
+      if (!Array.isArray(rows)) throw new Error('Unexpected catalog response');
+      products.push(...fromLiveCatalog(rows));
+      if (rows.length < pageSize) break;
+    }
+    publish({ status: 'ready', products });
   } catch {
-    /* offline or unavailable: the saved copy stays on screen */
+    publish({ status: 'unavailable', products: [] });
   }
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  if (!requested) {
-    requested = true;
-    void loadLiveCatalog();
-  }
+  if (!requested) void refreshCatalog();
   return () => {
     listeners.delete(listener);
   };
 }
 
-export function useProducts(): Product[] {
-  return useSyncExternalStore(subscribe, () => products, () => products);
+export function useCatalog(): Catalog {
+  return useSyncExternalStore(subscribe, () => catalog, () => catalog);
 }
