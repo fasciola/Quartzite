@@ -2,6 +2,8 @@ import { Category } from '../types';
 
 const IMAGE_BASE = 'https://yawwbukquozgjuwmdrkh.supabase.co/storage/v1/object/public/quartzite-product-images';
 
+export const OTHER_PRODUCTS_CATEGORY_ID = 'other-products';
+
 export const CATEGORIES: Category[] = [
   {
     id: 'workwear-hi-vis',
@@ -58,5 +60,19 @@ export const CATEGORIES: Category[] = [
     description: 'Work and protective gloves for industrial, field and site operations.',
     imageUrl: `${IMAGE_BASE}/products/prod_1789481109917_php3r.jpeg`,
     longDescription: 'Work and protective gloves for industrial, field and site operations. Browse the active Quartzite catalog and submit an enquiry for current commercial availability.'
+  },
+  {
+    id: 'laboratory-reagents-gases',
+    name: 'Laboratory Reagents & Gases',
+    description: 'Laboratory supplies available for quotation.',
+    imageUrl: '',
+    longDescription: 'Browse laboratory supplies and request a quotation for current availability.'
+  },
+  {
+    id: OTHER_PRODUCTS_CATEGORY_ID,
+    name: 'Other Products',
+    description: 'More products from the Quartzite catalog.',
+    imageUrl: '',
+    longDescription: 'Browse products outside the main categories and request a quotation for current availability.'
   }
 ];

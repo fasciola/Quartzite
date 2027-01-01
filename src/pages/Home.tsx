@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Key, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight, Check, Pause, Play } from 'lucide-react';
-import { CATEGORIES, FEATURE_CARDS, PRODUCTS, TRUSTED_BRANDS } from '../data';
+import { CATEGORIES, FEATURE_CARDS, TRUSTED_BRANDS, refreshCatalog, useCatalog } from '../data';
+import type { Product } from '../types';
 
 interface HomeProps {
   onNavigate: (path: string) => void;
@@ -58,7 +59,7 @@ const COLLECTIONS = [
   { label: 'Field Equipment', image: PHOTOS.field, categoryId: 'navigation-survey', alt: 'Field backpacks, GPS and compass' },
 ];
 
-const MORE_CATEGORY_IDS = ['head-protection', 'magnification-inspection', 'bags-outdoor-gear', 'gloves'];
+const MORE_CATEGORY_IDS = ['head-protection', 'magnification-inspection', 'bags-outdoor-gear', 'gloves', 'laboratory-reagents-gases', 'other-products'];
 
 function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string; key?: Key }) {
   const reduce = useReducedMotion();
@@ -145,14 +146,19 @@ export default function Home({ onNavigate, onRequestQuote }: HomeProps) {
   }, [slide, paused, hovering, reduceMotion]);
 
   // One real catalogue product per category, so the cards show actual product photographs
+  const { products, status: catalogStatus } = useCatalog();
   const featured = useMemo(
     () =>
-      CATEGORIES.map((category) => PRODUCTS.find((product) => product.category === category.id && product.inStock !== false && product.imageUrl))
-        .filter((product): product is (typeof PRODUCTS)[number] => Boolean(product))
+      CATEGORIES.map((category) => products.find((product) => product.category === category.id && product.imageUrl))
+        .filter((product): product is Product => Boolean(product))
         .slice(0, 8),
-    [],
+    [products],
   );
-  const moreCategories = CATEGORIES.filter((category) => MORE_CATEGORY_IDS.includes(category.id));
+  const moreCategories = CATEGORIES.filter((category) => MORE_CATEGORY_IDS.includes(category.id))
+    .map((category) => ({
+      ...category,
+      imageUrl: category.imageUrl || products.find((product) => product.category === category.id)?.imageUrl,
+    }));
   const active = HERO_SLIDES[slide];
 
   return (
@@ -365,6 +371,14 @@ export default function Home({ onNavigate, onRequestQuote }: HomeProps) {
             </div>
             <p className="text-sm text-[#333A43]/60 max-w-sm">Real products available through Quartzite. Open a category to see the full range and add items to your quotation request.</p>
           </Reveal>
+          {featured.length === 0 && (
+            <div className="flex items-center gap-4 text-sm text-[#333A43]" role="status">
+              <p>{catalogStatus === 'loading' ? 'Loading catalog…' : catalogStatus === 'unavailable' ? 'The catalog is temporarily unavailable. You can still request a quote.' : 'There are currently no products to display.'}</p>
+              {catalogStatus === 'unavailable' && (
+                <button type="button" onClick={() => void refreshCatalog()} className="font-semibold underline">Retry</button>
+              )}
+            </div>
+          )}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {featured.map((product, index) => (
               <Reveal key={product.id} delay={(index % 4) * 0.08}>
@@ -433,16 +447,18 @@ export default function Home({ onNavigate, onRequestQuote }: HomeProps) {
                   onClick={() => onNavigate(`/categories/${category.id}`)}
                   className="group block w-full text-left cursor-pointer bg-transparent border-none p-0"
                 >
-                  <div className="aspect-square rounded-2xl bg-[#EEF0F3] p-5 flex items-center justify-center overflow-hidden">
-                    <img
-                      src={category.imageUrl}
-                      alt={category.name}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className={`max-w-full max-h-full object-contain transition-transform duration-500 ${reduceMotion ? '' : 'group-hover:scale-105'}`}
-                    />
-                  </div>
+                  {category.imageUrl && (
+                    <div className="aspect-square rounded-2xl bg-[#EEF0F3] p-5 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={category.imageUrl}
+                        alt={category.name}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className={`max-w-full max-h-full object-contain transition-transform duration-500 ${reduceMotion ? '' : 'group-hover:scale-105'}`}
+                      />
+                    </div>
+                  )}
                   <p className="pt-3 font-display font-semibold text-sm sm:text-base uppercase tracking-wide">{category.name}</p>
                 </button>
               </Reveal>

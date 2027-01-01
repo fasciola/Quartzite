@@ -8,7 +8,6 @@ export interface Product {
   brand: string;
   description: string;
   isFeatured?: boolean;
-  inStock?: boolean;
 }
 
 export interface Category {
